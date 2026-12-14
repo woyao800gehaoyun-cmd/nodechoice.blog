@@ -1,0 +1,113 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import AirportCard from '@components/AirportCard/AirportCard.astro';
+import BrandComparison from '@components/BrandComparison/BrandComparison.astro';
+import { getAllAirports } from '@utils/airports';
+
+const airports = await getAllAirports();
+const leadBrand = airports[0];
+const restBrands = airports.slice(1);
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '品牌数据库', url: '/brands/' },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: '节点精选机场品牌数据库',
+  numberOfItems: airports.length,
+  itemListElement: airports.map((b, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: b.chineseName,
+    url: `https://nodechoice.blog/airports/${b.slug}/`,
+  })),
+};
+---
+
+<BaseLayout
+  title="机场品牌数据库与品牌对比工具｜节点精选"
+  description="节点精选机场品牌数据库，支持按线路类型、协议、客户端兼容性与计费方式筛选，提供多品牌并排对比表格与真实核验状态说明。"
+  canonicalPath="/brands/"
+  breadcrumbs={breadcrumbs}
+  jsonLd={schema}
+>
+  <section class="band band--sea">
+    <div class="container">
+      <ol class="breadcrumbs">
+        <li><a href="/">首页</a></li>
+        <li><span>品牌数据库</span></li>
+      </ol>
+      <div class="brands-hero">
+        <div>
+          <h1 class="page-h1" data-pagefind-meta="title">机场品牌数据库</h1>
+          <p class="page-lead">
+            当前已建档 {airports.length} 个机场品牌，采用动态数据驱动架构。所有未取得官方核实依据的参数均如实标注「待核验」，支持后续无上限扩展。
+          </p>
+        </div>
+        <div class="brands-hero__cta">
+          <a href="#compare" class="btn btn--cocoa">进入并排对比</a>
+          <a href="/articles/airport-brand-verification-guide/" class="btn btn--outline-cocoa">核验标准</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--mist">
+    <div class="container">
+      <div class="brand-spread">
+        {leadBrand && <AirportCard brand={leadBrand} featured={true} />}
+        <div class="brand-spread__right">
+          {restBrands.map((brand) => (
+            <AirportCard brand={brand} />
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--cream" id="compare">
+    <div class="container">
+      <div class="compare-head">
+        <h2>多维度并排筛选与对比</h2>
+        <p>按线路类型、代理协议、客户端兼容性与计费周期筛选，并可勾选任意品牌横向核对十项字段。</p>
+      </div>
+      <BrandComparison airports={airports} instanceId="brands-page-compare" />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .brands-hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+  .page-h1 { font-size: var(--text-3xl); margin-bottom: 0.75rem; }
+  .page-lead { color: var(--cocoa-brown); max-width: 60ch; margin: 0; }
+  .brands-hero__cta { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+  .brand-spread {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.35rem;
+  }
+  @media (min-width: 960px) {
+    .brand-spread {
+      grid-template-columns: 1fr 1.25fr;
+      align-items: stretch;
+    }
+  }
+  .brand-spread__right {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.2rem;
+  }
+  .compare-head { margin-bottom: 1.75rem; }
+  .compare-head h2 { font-size: var(--text-2xl); margin-bottom: 0.4rem; }
+  .compare-head p { margin: 0; color: var(--ink-muted); }
+</style>

@@ -1,0 +1,57 @@
+{
+  "slug": "bianyuan",
+  "brandName": "边缘节点",
+  "chineseName": "边缘节点",
+  "brandCode": "NC-005",
+  "summary": "边缘节点位列节点精选本期收录展示第 5 位。当前已核实的基础月付套餐为 25 元/月 100G 流量，专属优惠码 xk808；定位偏向中端常规月付，适合预算充足且不追求超低价入门小包的用户。",
+  "officialWebsite": "以官方注册入口为准",
+  "registrationUrl": "https://wep.edgenovaaff.com/#/?code=4wmwcLDL",
+  "promoCode": "xk808",
+  "recommendedPlan": "基础套餐（25元/月 · 100G）",
+  "rankingReason": "排在第 5 位的主要原因是起步价相对偏高（基础档 25 元/月 100G，折合 0.25 元/GB），没有 15–18 元级低门槛试水档，也暂未列出更完整的年付或不限时套餐梯度；不过配合优惠码 xk808 仍有一定折减空间，适合想寻找中端备选品牌的读者。",
+  "plans": [
+    {
+      "name": "基础套餐",
+      "price": "25元/月（折前）",
+      "billingCycle": "月付",
+      "traffic": "100G",
+      "trafficCycle": "按月重置",
+      "deviceLimit": "待核验",
+      "notes": "当前已确认的主力基础档，下单可使用优惠码 xk808"
+    }
+  ],
+  "priceRange": "25元/月起",
+  "billingTypes": ["月付"],
+  "trafficSummary": "100G/月起",
+  "trafficCycle": "按月重置",
+  "lineTypes": ["待核验"],
+  "protocols": ["待核验"],
+  "clients": ["Clash Verge", "V2RayN", "Shadowrocket", "v2rayNG"],
+  "ipType": "待核验",
+  "features": [
+    "基础月付直接从 100G 实用额度起步，避免 50G 频繁告急",
+    "专属优惠码 xk808，降低中端基础档入手成本",
+    "定位偏稳健中端，适合作为多品牌横向对比中的备选方案"
+  ],
+  "suitableFor": [
+    "月均流量稳定在 80–100G、对 25 元价位接受度较高的用户",
+    "希望在主流高性价比品牌之外多备一家独立服务商的读者"
+  ],
+  "pros": [
+    "基础档直接覆盖 100G/月，满足常规个人工作与浏览需求",
+    "提供专属优惠码 xk808，实际结算价低于折前标价"
+  ],
+  "limitations": [
+    "25 元/月 100G 的折前入门门槛高于前四位品牌（15–18 元起步）",
+    "目前仅核实基础套餐一档，更高流量档位、线路架构与协议明细仍待补充核验"
+  ],
+  "planRestrictions": "具体节点倍率、并发设备数及高阶套餐以官方页面为准（待核验）",
+  "dataSource": "用户提供的一手套餐与注册资料（2026-12-14 录入）",
+  "verificationStatus": "部分核验",
+  "lastVerifiedDate": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "featured": true,
+  "ctaEnabled": true,
+  "sortOrder": 5,
+  "reviewSlug": "bianyuan-review"
+}

@@ -1,0 +1,872 @@
+---
+import type { AirportData } from '@utils/airports';
+
+interface Props {
+  airports: AirportData[];
+}
+
+const { airports } = Astro.props;
+---
+
+<section
+  class="mag-carousel"
+  id="hero-carousel"
+  aria-roledescription="carousel"
+  aria-label="节点精选杂志封面轮播"
+  tabindex="0"
+>
+  <div class="mag-stage">
+    <!-- 第一屏：海盐蓝主视觉 × 不对称海岸杂志封面 -->
+    <div
+      class="mag-slide mag-slide--cover-1 is-active"
+      data-slide="0"
+      data-theme="light"
+      role="group"
+      aria-roledescription="slide"
+      aria-label="1 / 4：2026机场推荐"
+    >
+      <!-- 原创海岸等高线与海面层叠插画 -->
+      <svg class="cover-art cover-art--coast" viewBox="0 0 1440 680" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+        <path
+          d="M-40 430C210 340 430 510 730 400C1020 295 1230 390 1490 250V700H-40V430Z"
+          fill="#83BFC4"
+          fill-opacity="0.45"
+        />
+        <path
+          d="M-40 535C260 455 510 595 820 490C1110 390 1280 480 1500 385V700H-40V535Z"
+          fill="#F6F1EA"
+          fill-opacity="0.52"
+        />
+        <path
+          d="M-20 350C260 270 480 420 790 315C1080 215 1270 305 1480 185"
+          stroke="#302522"
+          stroke-opacity="0.16"
+          stroke-width="1.4"
+        />
+        <path
+          d="M-20 385C280 305 510 455 820 350C1110 250 1290 340 1490 220"
+          stroke="#F6F1EA"
+          stroke-opacity="0.55"
+          stroke-width="1.2"
+        />
+        <circle cx="1180" cy="185" r="88" fill="#F6F1EA" fill-opacity="0.28" />
+        <circle cx="1180" cy="185" r="46" stroke="#302522" stroke-opacity="0.18" stroke-width="1.2" />
+      </svg>
+
+      <!-- 超大年份视觉元素 -->
+      <div class="cover-year" aria-hidden="true">2026</div>
+
+      <div class="container container--wide cover-1__inner">
+        <div class="cover-1__top-note">
+          <span>节点精选 · 海岸编辑特刊</span>
+          <span class="cover-1__divider" aria-hidden="true"></span>
+          <span>NODECHOICE.BLOG</span>
+        </div>
+
+        <div class="cover-1__editorial">
+          <h1 class="cover-1__h1 reveal-line" style="--delay: 0ms;">2026机场推荐</h1>
+          <p class="cover-1__sub reveal-line" style="--delay: 110ms;">找到适合你的网络节点。</p>
+          <p class="cover-1__desc reveal-line" style="--delay: 200ms;">
+            机场品牌精选、线路技术解读与客户端使用指南。
+          </p>
+          <div class="cover-actions reveal-line" style="--delay: 280ms;">
+            <a href="/articles/2026-airport-recommendation-guide/" class="btn btn--cocoa">查看机场推荐</a>
+            <a href="/brands/" class="btn btn--outline-cocoa">浏览品牌数据库</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 第二屏：机场品牌精选 × 奶油白与黑可可双色杂志扉页 -->
+    <div
+      class="mag-slide mag-slide--cover-2"
+      data-slide="1"
+      data-theme="light"
+      role="group"
+      aria-roledescription="slide"
+      aria-label="2 / 4：机场品牌精选"
+      aria-hidden="true"
+    >
+      <div class="cover-2__bg-split" aria-hidden="true"></div>
+      <div class="container container--wide cover-2__inner">
+        <div class="cover-2__head">
+          <span class="cover-2__issue">ISSUE · BRAND ARCHIVE</span>
+          <h2 class="cover-2__title">机场品牌精选</h2>
+          <p class="cover-2__lead">
+            以统一字段记录套餐结构、线路架构、协议支持与核验日期，拒绝将商业排序伪装成客观榜单。
+          </p>
+          <div class="cover-actions">
+            <a href="/brands/" class="btn btn--cocoa">探索全部 {airports.length} 个品牌</a>
+            <a href="/brands/#compare" class="btn btn--outline-cocoa">并排对比工具</a>
+          </div>
+        </div>
+
+        <div class="cover-2__strip">
+          {airports.slice(0, 6).map((b, idx) => (
+            <a href={`/airports/${b.slug}/`} class={`cover-2__item ${idx === 0 ? 'is-lead' : ''}`}>
+              <span class="cover-2__num mono">{String(idx + 1).padStart(2, '0')}</span>
+              <strong>{b.chineseName}</strong>
+              <span class="cover-2__meta">{b.promoCode ? `优惠码 ${b.promoCode}` : b.verificationStatus} · {b.priceRange}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- 第三屏：线路图鉴 × 深海盐蓝横向地层构图 -->
+    <div
+      class="mag-slide mag-slide--cover-3"
+      data-slide="2"
+      data-theme="light"
+      role="group"
+      aria-roledescription="slide"
+      aria-label="3 / 4：线路图鉴"
+      aria-hidden="true"
+    >
+      <svg class="cover-art" viewBox="0 0 1440 680" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+        <rect y="430" width="1440" height="250" fill="#F6F1EA" fill-opacity="0.35" />
+        <path d="M0 430C360 370 720 480 1080 410C1240 380 1360 395 1440 420V680H0V430Z" fill="#A9D3D5" fill-opacity="0.6" />
+        <path d="M0 530C420 490 880 575 1440 500V680H0V530Z" fill="#F6F1EA" fill-opacity="0.88" />
+      </svg>
+
+      <div class="container container--wide cover-3__inner">
+        <div class="cover-3__top">
+          <h2 class="cover-3__title">看懂线路，再做选择。</h2>
+          <p class="cover-3__sub">从公网直连、国内中转、多线 BGP 到 IPLC / IEPL 跨境专线，厘清每一跳背后的延迟与成本结构。</p>
+        </div>
+
+        <div class="cover-3__strata">
+          <a href="/articles/transit-airport-guide/" class="strata-band">
+            <strong>中转线路</strong>
+            <span>国内入口转发，缓解晚高峰丢包</span>
+          </a>
+          <a href="/articles/bgp-airport-guide/" class="strata-band">
+            <strong>BGP 线路</strong>
+            <span>多运营商智能选路，减少跨网绕路</span>
+          </a>
+          <a href="/articles/direct-airport-guide/" class="strata-band">
+            <strong>直连线路</strong>
+            <span>架构简洁，区分普通与优化直连</span>
+          </a>
+          <a href="/articles/iplc-vs-iepl-lines/" class="strata-band">
+            <strong>IPLC / IEPL</strong>
+            <span>点对点内网传输，低抖动高倍率</span>
+          </a>
+        </div>
+
+        <div class="cover-actions">
+          <a href="/lines/" class="btn btn--cocoa">进入线路图鉴</a>
+          <a href="/articles/transit-vs-direct-airport/" class="btn btn--outline-cocoa">中转 vs 直连对比</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 第四屏：客户端中心 × 黑可可与海盐蓝设备剪影构图 -->
+    <div
+      class="mag-slide mag-slide--cover-4"
+      data-slide="3"
+      data-theme="dark"
+      role="group"
+      aria-roledescription="slide"
+      aria-label="4 / 4：客户端中心"
+      aria-hidden="true"
+    >
+      <div class="container container--wide cover-4__inner">
+        <div class="cover-4__editorial">
+          <span class="cover-4__kicker">MULTI-PLATFORM GUIDE</span>
+          <h2 class="cover-4__title">找到适合你的客户端。</h2>
+          <p class="cover-4__sub">
+            按操作系统核实当前活跃维护的代理软件与底层内核，避开已停更历史版本，覆盖 Windows、macOS、Android、iOS 与 Linux。
+          </p>
+          <div class="cover-actions">
+            <a href="/clients/" class="btn btn--sea">进入客户端中心</a>
+            <a href="/articles/airport-subscription-import-tutorial/" class="btn btn--outline-sea">订阅导入入门</a>
+          </div>
+        </div>
+
+        <div class="cover-4__devices" aria-label="支持平台快捷入口">
+          <a href="/articles/windows-airport-clients-guide/" class="device-frame device-frame--desktop">
+            <span class="device-frame__os">Windows · macOS</span>
+            <strong>Clash Verge / V2RayN</strong>
+            <span>Mihomo 与 Xray 活跃桌面端</span>
+          </a>
+          <a href="/articles/ios-airport-clients-guide/" class="device-frame device-frame--mobile">
+            <span class="device-frame__os">iOS · Android</span>
+            <strong>Shadowrocket · v2rayNG</strong>
+            <span>移动端扫码与分应用代理</span>
+          </a>
+          <a href="/articles/linux-airport-clients-guide/" class="device-frame device-frame--terminal">
+            <span class="device-frame__os">Linux</span>
+            <strong>sing-box · Mihomo</strong>
+            <span>TUN 虚拟网卡与 systemd 服务</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 极简杂志底栏控制：细进度条 + 圆点 + 页码 + 左右圆形切换 -->
+  <div class="mag-controls">
+    <div class="container container--wide mag-controls__inner">
+      <div class="mag-dots" role="tablist" aria-label="选择幻灯片">
+        <button type="button" class="mag-dot is-active" data-target="0" role="tab" aria-selected="true" aria-label="第1屏：2026机场推荐"></button>
+        <button type="button" class="mag-dot" data-target="1" role="tab" aria-selected="false" aria-label="第2屏：机场品牌精选"></button>
+        <button type="button" class="mag-dot" data-target="2" role="tab" aria-selected="false" aria-label="第3屏：线路图鉴"></button>
+        <button type="button" class="mag-dot" data-target="3" role="tab" aria-selected="false" aria-label="第4屏：客户端中心"></button>
+      </div>
+
+      <div class="mag-progress-track" aria-hidden="true">
+        <span class="mag-progress-fill" id="mag-progress-fill"></span>
+      </div>
+
+      <div class="mag-nav-right">
+        <span class="mag-counter mono" id="mag-counter">01 / 04</span>
+        <button type="button" class="mag-arrow" id="hero-prev" aria-label="上一屏">←</button>
+        <button type="button" class="mag-arrow" id="hero-next" aria-label="下一屏">→</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const carousel = document.getElementById('hero-carousel');
+  if (carousel) {
+    const slides = Array.from(carousel.querySelectorAll<HTMLElement>('.mag-slide'));
+    const dots = Array.from(carousel.querySelectorAll<HTMLButtonElement>('.mag-dot'));
+    const prevBtn = document.getElementById('hero-prev');
+    const nextBtn = document.getElementById('hero-next');
+    const counterEl = document.getElementById('mag-counter');
+    const progressEl = document.getElementById('mag-progress-fill');
+
+    let current = 0;
+    let timer: ReturnType<typeof setInterval> | null = null;
+    let isHovered = false;
+    let touchStartX = 0;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const INTERVAL_MS = 5600;
+
+    function syncTheme() {
+      const theme = slides[current]?.dataset.theme || 'light';
+      carousel?.setAttribute('data-active-theme', theme);
+    }
+
+    function restartProgress() {
+      if (!progressEl) return;
+      progressEl.style.animation = 'none';
+      if (!reducedMotion && !isHovered && !document.hidden) {
+        void progressEl.offsetWidth;
+        progressEl.style.animation = `magProgress ${INTERVAL_MS}ms linear forwards`;
+      }
+    }
+
+    function goTo(index: number) {
+      current = (index + slides.length) % slides.length;
+      slides.forEach((s, i) => {
+        const active = i === current;
+        s.classList.toggle('is-active', active);
+        s.setAttribute('aria-hidden', active ? 'false' : 'true');
+      });
+      dots.forEach((d, i) => {
+        const active = i === current;
+        d.classList.toggle('is-active', active);
+        d.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      if (counterEl) {
+        counterEl.textContent = `${String(current + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+      }
+      syncTheme();
+      restartProgress();
+    }
+
+    function stopAuto() {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+      if (progressEl) progressEl.style.animationPlayState = 'paused';
+    }
+
+    function startAuto() {
+      if (reducedMotion || isHovered || document.hidden) return;
+      if (timer) clearInterval(timer);
+      timer = setInterval(() => goTo(current + 1), INTERVAL_MS);
+      restartProgress();
+    }
+
+    prevBtn?.addEventListener('click', () => {
+      goTo(current - 1);
+      startAuto();
+    });
+
+    nextBtn?.addEventListener('click', () => {
+      goTo(current + 1);
+      startAuto();
+    });
+
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        goTo(Number(dot.dataset.target || 0));
+        startAuto();
+      });
+    });
+
+    carousel.addEventListener('mouseenter', () => {
+      isHovered = true;
+      stopAuto();
+    });
+
+    carousel.addEventListener('mouseleave', () => {
+      isHovered = false;
+      startAuto();
+    });
+
+    carousel.addEventListener('focusin', stopAuto);
+    carousel.addEventListener('focusout', startAuto);
+
+    carousel.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        goTo(current - 1);
+        startAuto();
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        goTo(current + 1);
+        startAuto();
+      }
+    });
+
+    carousel.addEventListener(
+      'touchstart',
+      (e) => {
+        touchStartX = e.changedTouches[0].clientX;
+      },
+      { passive: true }
+    );
+
+    carousel.addEventListener(
+      'touchend',
+      (e) => {
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 45) {
+          goTo(dx < 0 ? current + 1 : current - 1);
+          startAuto();
+        }
+      },
+      { passive: true }
+    );
+
+    document.addEventListener('visibilitychange', () => {
+      document.hidden ? stopAuto() : startAuto();
+    });
+
+    syncTheme();
+    startAuto();
+  }
+</script>
+
+<style>
+  .mag-carousel {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--sea-salt);
+    border-bottom: 1px solid var(--cocoa-line);
+    outline: none;
+  }
+
+  .mag-stage {
+    display: grid;
+    grid-template-columns: 1fr;
+    min-height: clamp(500px, 68vh, 660px);
+  }
+
+  .mag-slide {
+    grid-area: 1 / 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding-top: clamp(2.75rem, 6vw, 4.75rem);
+    padding-bottom: clamp(5rem, 8vw, 6.25rem);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 560ms var(--ease-editorial), visibility 560ms;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .mag-slide.is-active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    z-index: 2;
+  }
+
+  .cover-art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  /* 逐行优雅渐显 */
+  .reveal-line {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 640ms var(--ease-editorial), transform 640ms var(--ease-editorial);
+    transition-delay: var(--delay, 0ms);
+  }
+
+  .mag-slide.is-active .reveal-line {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* -------- 第一屏：大面积海盐蓝 × 超大年份不对称杂志封面 -------- */
+  .mag-slide--cover-1 {
+    background-color: var(--sea-salt);
+    color: var(--cocoa-dark);
+  }
+
+  .cover-year {
+    position: absolute;
+    right: clamp(-1rem, 3vw, 4rem);
+    top: clamp(0.5rem, 4vw, 2.5rem);
+    font-family: var(--font-serif);
+    font-size: clamp(7rem, 21vw, 18rem);
+    font-weight: 700;
+    line-height: 0.88;
+    letter-spacing: -0.04em;
+    color: rgba(48, 37, 34, 0.09);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .cover-1__inner {
+    position: relative;
+    z-index: 2;
+  }
+
+  .cover-1__top-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.85rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    color: var(--cocoa-brown);
+    margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
+  }
+
+  .cover-1__divider {
+    width: 36px;
+    height: 1px;
+    background-color: var(--cocoa-dark);
+    opacity: 0.35;
+  }
+
+  .cover-1__editorial {
+    max-width: 760px;
+    margin-left: clamp(0rem, 4vw, 3.5rem);
+  }
+
+  .cover-1__h1 {
+    font-size: var(--text-display);
+    font-weight: 700;
+    color: var(--cocoa-dark);
+    line-height: 1.08;
+    margin-bottom: 1.15rem;
+    letter-spacing: -0.025em;
+  }
+
+  .cover-1__sub {
+    font-family: var(--font-serif);
+    font-size: clamp(1.3rem, 2.6vw, 1.9rem);
+    color: var(--cocoa-dark);
+    margin-bottom: 0.85rem;
+    font-weight: 600;
+  }
+
+  .cover-1__desc {
+    font-size: clamp(0.95rem, 1.3vw, 1.1rem);
+    color: var(--cocoa-brown);
+    max-width: 46ch;
+    margin-bottom: 2rem;
+  }
+
+  .cover-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+  }
+
+  /* -------- 第二屏：奶油白与海盐蓝双色品牌扉页 -------- */
+  .mag-slide--cover-2 {
+    background-color: var(--cream-white);
+    color: var(--cocoa-dark);
+  }
+
+  .cover-2__bg-split {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 38%;
+    background-color: rgba(169, 211, 213, 0.42);
+    pointer-events: none;
+  }
+
+  @media (max-width: 860px) {
+    .cover-2__bg-split {
+      width: 100%;
+      height: 35%;
+      top: auto;
+    }
+  }
+
+  .cover-2__inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 2.25rem;
+  }
+
+  .cover-2__issue {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.16em;
+    color: var(--cocoa-brown);
+    margin-bottom: 0.75rem;
+  }
+
+  .cover-2__title {
+    font-size: var(--text-3xl);
+    margin-bottom: 0.8rem;
+  }
+
+  .cover-2__lead {
+    max-width: 54ch;
+    color: var(--ink-body);
+    margin-bottom: 1.5rem;
+  }
+
+  .cover-2__strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 1rem;
+  }
+
+  .cover-2__item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1.2rem 1.3rem;
+    border-radius: var(--radius-md);
+    background-color: var(--cream-pure);
+    border: 1px solid var(--cocoa-line);
+    color: var(--cocoa-dark);
+  }
+
+  .cover-2__item.is-lead {
+    background-color: var(--cocoa-dark);
+    color: var(--cream-white);
+    border-color: var(--cocoa-dark);
+  }
+
+  .cover-2__item.is-lead .cover-2__num,
+  .cover-2__item.is-lead .cover-2__meta {
+    color: var(--sea-salt);
+  }
+
+  .cover-2__item:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .cover-2__num {
+    font-size: 0.74rem;
+    color: var(--ink-muted);
+  }
+
+  .cover-2__item strong {
+    font-size: 1.15rem;
+  }
+
+  .cover-2__meta {
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+  }
+
+  /* -------- 第三屏：深海盐蓝地层线路封面 -------- */
+  .mag-slide--cover-3 {
+    background-color: var(--sea-salt-deep);
+    color: var(--cocoa-dark);
+  }
+
+  .cover-3__inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 1.85rem;
+  }
+
+  .cover-3__title {
+    font-size: var(--text-3xl);
+    margin-bottom: 0.75rem;
+  }
+
+  .cover-3__sub {
+    max-width: 56ch;
+    color: var(--cocoa-dark);
+    margin: 0;
+  }
+
+  .cover-3__strata {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.9rem;
+  }
+
+  .strata-band {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 1.15rem 1.25rem;
+    border-radius: var(--radius-md);
+    background-color: rgba(246, 241, 234, 0.86);
+    border: 1px solid rgba(48, 37, 34, 0.14);
+    color: var(--cocoa-dark);
+  }
+
+  .strata-band:hover {
+    background-color: var(--cream-pure);
+    transform: translateY(-2px);
+  }
+
+  .strata-band strong {
+    font-size: 1.08rem;
+  }
+
+  .strata-band span {
+    font-size: 0.83rem;
+    color: var(--cocoa-brown);
+  }
+
+  /* -------- 第四屏：黑可可设备轮廓三联封面 -------- */
+  .mag-slide--cover-4 {
+    background-color: var(--cocoa-dark);
+    color: var(--cream-white);
+  }
+
+  .cover-4__inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 2.2rem;
+  }
+
+  .cover-4__kicker {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.16em;
+    color: var(--sea-salt);
+    margin-bottom: 0.75rem;
+  }
+
+  .cover-4__title {
+    font-size: var(--text-3xl);
+    color: var(--cream-white);
+    margin-bottom: 0.8rem;
+  }
+
+  .cover-4__sub {
+    max-width: 56ch;
+    color: var(--ink-on-cocoa-muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .cover-4__devices {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1rem;
+  }
+
+  .device-frame {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1.25rem 1.35rem;
+    border-radius: var(--radius-md);
+    background-color: var(--cocoa-brown);
+    border: 1px solid rgba(169, 211, 213, 0.28);
+    color: var(--cream-white);
+  }
+
+  .device-frame:hover {
+    border-color: var(--sea-salt);
+    transform: translateY(-3px);
+    color: var(--cream-white);
+  }
+
+  .device-frame__os {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--sea-salt);
+  }
+
+  .device-frame strong {
+    font-size: 1.1rem;
+  }
+
+  .device-frame span:last-child {
+    font-size: 0.82rem;
+    color: var(--ink-on-cocoa-muted);
+  }
+
+  /* -------- 底部极简控制栏 -------- */
+  .mag-controls {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 5;
+    padding-block: 1.05rem;
+    border-top: 1px solid rgba(48, 37, 34, 0.12);
+    background-color: rgba(246, 241, 234, 0.35);
+    backdrop-filter: blur(8px);
+  }
+
+  .mag-carousel[data-active-theme='dark'] .mag-controls {
+    border-top-color: rgba(246, 241, 234, 0.14);
+    background-color: rgba(48, 37, 34, 0.55);
+  }
+
+  .mag-controls__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+  }
+
+  .mag-dots {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .mag-dot {
+    width: 9px;
+    height: 9px;
+    padding: 0;
+    border-radius: var(--radius-pill);
+    border: none;
+    background-color: rgba(48, 37, 34, 0.28);
+    cursor: pointer;
+    transition: width 260ms var(--ease-editorial), background-color 260ms;
+  }
+
+  .mag-dot.is-active {
+    width: 28px;
+    background-color: var(--cocoa-dark);
+  }
+
+  .mag-carousel[data-active-theme='dark'] .mag-dot {
+    background-color: rgba(246, 241, 234, 0.35);
+  }
+
+  .mag-carousel[data-active-theme='dark'] .mag-dot.is-active {
+    background-color: var(--sea-salt);
+  }
+
+  .mag-progress-track {
+    flex: 1;
+    height: 2px;
+    background-color: rgba(48, 37, 34, 0.14);
+    border-radius: 2px;
+    overflow: hidden;
+    display: none;
+  }
+
+  @media (min-width: 640px) {
+    .mag-progress-track {
+      display: block;
+    }
+  }
+
+  .mag-progress-fill {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background-color: var(--cocoa-dark);
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+
+  .mag-carousel[data-active-theme='dark'] .mag-progress-track {
+    background-color: rgba(246, 241, 234, 0.18);
+  }
+
+  .mag-carousel[data-active-theme='dark'] .mag-progress-fill {
+    background-color: var(--sea-salt);
+  }
+
+  @keyframes magProgress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  .mag-nav-right {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .mag-counter {
+    font-size: 0.78rem;
+    color: var(--cocoa-dark);
+    margin-right: 0.25rem;
+  }
+
+  .mag-carousel[data-active-theme='dark'] .mag-counter {
+    color: var(--cream-white);
+  }
+
+  .mag-arrow {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(48, 37, 34, 0.28);
+    background-color: transparent;
+    color: var(--cocoa-dark);
+    font-size: 0.95rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 200ms, color 200ms, border-color 200ms;
+  }
+
+  .mag-arrow:hover {
+    background-color: var(--cocoa-dark);
+    border-color: var(--cocoa-dark);
+    color: var(--cream-white);
+  }
+
+  .mag-carousel[data-active-theme='dark'] .mag-arrow {
+    border-color: rgba(169, 211, 213, 0.45);
+    color: var(--sea-salt);
+  }
+
+  .mag-carousel[data-active-theme='dark'] .mag-arrow:hover {
+    background-color: var(--sea-salt);
+    border-color: var(--sea-salt);
+    color: var(--cocoa-dark);
+  }
+</style>

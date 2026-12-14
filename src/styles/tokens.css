@@ -1,0 +1,73 @@
+/* ==========================================================================
+   节点精选 (nodechoice.blog) — V2.0 视觉系统令牌
+   主题：海岸编辑杂志 × 海盐蓝 × 黑可可
+   ========================================================================== */
+
+:root {
+  /* 核心指定色彩系统 */
+  --sea-salt: #A9D3D5;
+  --sea-salt-deep: #83BFC4;
+  --sea-salt-soft: #CDE5E6;
+  --sea-salt-wash: #DCEEEF;
+
+  --cocoa-dark: #302522;
+  --cocoa-brown: #493B35;
+  --cocoa-soft: rgba(48, 37, 34, 0.08);
+  --cocoa-line: rgba(48, 37, 34, 0.14);
+  --cocoa-line-strong: rgba(48, 37, 34, 0.28);
+
+  --cream-white: #F6F1EA;
+  --cream-pure: #FBF8F4;
+  --mist-gray: #E8E9E4;
+
+  --ink-body: #383330;
+  --ink-muted: #89847E;
+  --ink-on-cocoa: #F6F1EA;
+  --ink-on-cocoa-muted: #D3C8BE;
+
+  /* 状态色（克制大地/海盐系） */
+  --status-verified-bg: rgba(131, 191, 196, 0.25);
+  --status-verified-fg: #302522;
+  --status-pending-bg: rgba(73, 59, 53, 0.1);
+  --status-pending-fg: #493B35;
+
+  /* 字体系统 */
+  --font-sans: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, Menlo, monospace;
+
+  /* 编辑级字阶 */
+  --text-xs: 0.78rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: clamp(1.375rem, 2.2vw, 1.85rem);
+  --text-2xl: clamp(1.75rem, 3vw, 2.5rem);
+  --text-3xl: clamp(2.15rem, 4.4vw, 3.4rem);
+  --text-display: clamp(2.65rem, 6.2vw, 4.75rem);
+
+  /* 容器与留白 */
+  --container-max: 1260px;
+  --container-wide: 1380px;
+  --gutter: clamp(1.1rem, 3.5vw, 2.5rem);
+  --header-height: 76px;
+
+  /* 圆角与线条 */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  /* 轻柔纸感阴影 */
+  --shadow-soft: 0 8px 30px rgba(48, 37, 34, 0.06);
+  --shadow-lift: 0 18px 42px rgba(48, 37, 34, 0.11);
+
+  /* 动效曲线 */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 200ms;
+  --duration-base: 380ms;
+  --duration-slow: 650ms;
+}

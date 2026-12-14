@@ -1,0 +1,94 @@
+{
+  "slug": "sujie",
+  "brandName": "速界",
+  "chineseName": "速界",
+  "brandCode": "NC-004",
+  "summary": "速界位列节点精选本期收录展示第 4 位。产品线采用清晰的五档月付结构：基础套餐 15 元 50G、极速版 25 元 130G、超速版 50 元 260G、光速版 99 元 550G、跃迁版 200 元 1T，优惠码 sujie888。",
+  "officialWebsite": "以官方注册入口为准",
+  "registrationUrl": "https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w",
+  "promoCode": "sujie888",
+  "recommendedPlan": "极速版（25元/月 · 130G）或基础套餐（15元/月 · 50G）",
+  "rankingReason": "排在第 4 位是因为它的月付体系同样具备 15 元低门槛，且中档（25元 130G、50元 260G）与高档（99元 550G）给到的流量额度略高于常见整数档（如 100G / 250G / 500G），但在无低价年付小包且高档单价偏高的情况下综合排在快狸之后。",
+  "plans": [
+    {
+      "name": "基础套餐",
+      "price": "15元/月（折前）",
+      "billingCycle": "月付",
+      "traffic": "50G",
+      "trafficCycle": "按月重置",
+      "deviceLimit": "待核验",
+      "notes": "轻度入门月付，适合先做本地网络测试"
+    },
+    {
+      "name": "极速版",
+      "price": "25元/月（折前）",
+      "billingCycle": "月付",
+      "traffic": "130G",
+      "trafficCycle": "按月重置",
+      "deviceLimit": "待核验",
+      "notes": "比常见 100G 档多出 30G 余量，适合常规主力"
+    },
+    {
+      "name": "超速版",
+      "price": "50元/月（折前）",
+      "billingCycle": "月付",
+      "traffic": "260G",
+      "trafficCycle": "按月重置",
+      "deviceLimit": "待核验",
+      "notes": "适合多设备同步与高频流媒体"
+    },
+    {
+      "name": "光速版",
+      "price": "99元/月（折前）",
+      "billingCycle": "月付",
+      "traffic": "550G",
+      "trafficCycle": "按月重置",
+      "deviceLimit": "待核验",
+      "notes": "550G 大流量档，折合单 GB 约 0.18 元"
+    },
+    {
+      "name": "跃迁版",
+      "price": "200元/月（折前）",
+      "billingCycle": "月付",
+      "traffic": "1T",
+      "trafficCycle": "按月重置",
+      "deviceLimit": "待核验",
+      "notes": "面向超高流量重度需求"
+    }
+  ],
+  "priceRange": "15元–200元/月",
+  "billingTypes": ["月付"],
+  "trafficSummary": "50G–1T/月",
+  "trafficCycle": "按月重置",
+  "lineTypes": ["待核验"],
+  "protocols": ["待核验"],
+  "clients": ["Clash Verge", "V2RayN", "Shadowrocket", "v2rayNG"],
+  "ipType": "待核验",
+  "features": [
+    "15 元/月 50G 起步，试错成本可控",
+    "极速版（130G）、超速版（260G）、光速版（550G）比常规整数档略宽裕",
+    "专属优惠码 sujie888，可用于月付档位折扣"
+  ],
+  "suitableFor": [
+    "每月流量刚好卡在 110–130G 或 500G 出头、需要一点冗余空间的用户",
+    "偏好纯月付体系、不愿预付年费的订阅用户"
+  ],
+  "pros": [
+    "五档月付命名与流量梯度直观（50G / 130G / 260G / 550G / 1T）",
+    "15 元入门档降低了初次上手门槛",
+    "极速版 25 元给到 130G，适合常规个人多端日常使用"
+  ],
+  "limitations": [
+    "暂未看到百元内限时年付小包或不限时一次性包",
+    "超速版（50元 260G）与跃迁版（200元 1T）折前单价相对快狸灵狸档与极连云高档偏高；具体线路与协议明细待核验"
+  ],
+  "planRestrictions": "具体节点倍率与并发数以官方后台说明为准（待核验）",
+  "dataSource": "用户提供的一手套餐与注册资料（2026-12-14 录入）",
+  "verificationStatus": "部分核验",
+  "lastVerifiedDate": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "featured": true,
+  "ctaEnabled": true,
+  "sortOrder": 4,
+  "reviewSlug": "sujie-review"
+}

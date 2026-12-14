@@ -1,0 +1,369 @@
+---
+---
+
+<div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" hidden>
+  <div class="search-modal__backdrop" id="search-modal-backdrop"></div>
+  <div class="search-modal__dialog">
+    <div class="search-modal__header">
+      <div class="search-modal__input-wrap">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" />
+          <path d="M20 20L16.2 16.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <label for="pagefind-search-input" id="search-modal-title" class="sr-only">全站搜索</label>
+        <input
+          type="search"
+          id="pagefind-search-input"
+          class="search-modal__input"
+          placeholder="搜索机场推荐、品牌名称、中转/BGP线路、Clash/小火箭、协议..."
+          autocomplete="off"
+        />
+      </div>
+      <button type="button" class="search-modal__close" id="search-modal-close" aria-label="关闭搜索">ESC</button>
+    </div>
+
+    <div class="search-modal__quick">
+      <span class="search-modal__quick-label">热门检索：</span>
+      <button type="button" class="quick-chip" data-query="2026机场推荐">2026机场推荐</button>
+      <button type="button" class="quick-chip" data-query="中转">中转线路</button>
+      <button type="button" class="quick-chip" data-query="Clash Verge">Clash Verge</button>
+      <button type="button" class="quick-chip" data-query="Shadowrocket">小火箭</button>
+      <button type="button" class="quick-chip" data-query="sing-box">sing-box</button>
+      <button type="button" class="quick-chip" data-query="原生IP">原生IP</button>
+    </div>
+
+    <div class="search-modal__body" id="pagefind-results" aria-live="polite">
+      <p class="search-modal__hint">输入关键词即可检索全站文章、机场品牌档案、线路图鉴与客户端教程（基于 Pagefind 静态中文索引）。</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const modal = document.getElementById('search-modal');
+  const backdrop = document.getElementById('search-modal-backdrop');
+  const closeBtn = document.getElementById('search-modal-close');
+  const input = document.getElementById('pagefind-search-input') as HTMLInputElement | null;
+  const resultsEl = document.getElementById('pagefind-results');
+  const quickChips = document.querySelectorAll('.quick-chip');
+
+  let pagefindInstance: any = null;
+  let searchTimer: ReturnType<typeof setTimeout> | null = null;
+
+  async function ensurePagefind() {
+    if (pagefindInstance) return pagefindInstance;
+    try {
+      const pfPath = '/pagefind/pagefind.js';
+      pagefindInstance = await import(/* @vite-ignore */ pfPath);
+      if (pagefindInstance && typeof pagefindInstance.init === 'function') {
+        await pagefindInstance.init();
+      }
+      return pagefindInstance;
+    } catch {
+      return null;
+    }
+  }
+
+  function openSearch() {
+    if (!modal || !input) return;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    ensurePagefind();
+    setTimeout(() => input.focus(), 30);
+  }
+
+  function closeSearch() {
+    if (!modal) return;
+    modal.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  function escapeHtml(str: string): string {
+    return str
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  async function runSearch(query: string) {
+    if (!resultsEl) return;
+    const trimmed = query.trim();
+    if (!trimmed) {
+      resultsEl.innerHTML =
+        '<p class="search-modal__hint">输入关键词即可检索全站文章、机场品牌档案、线路图鉴与客户端教程（基于 Pagefind 静态中文索引）。</p>';
+      return;
+    }
+
+    const pf = await ensurePagefind();
+    if (!pf) {
+      resultsEl.innerHTML =
+        '<p class="search-modal__hint">搜索索引将在构建后生成，你也可以直接通过顶部导航浏览各专题栏目。</p>';
+      return;
+    }
+
+    resultsEl.innerHTML = '<p class="search-modal__hint">正在检索索引...</p>';
+    const search = await pf.search(trimmed);
+    const items = await Promise.all(search.results.slice(0, 12).map((r: any) => r.data()));
+
+    if (items.length === 0) {
+      resultsEl.innerHTML = `<p class="search-modal__hint">未找到与「${escapeHtml(trimmed)}」直接匹配的内容，建议尝试更简短的词根。</p>`;
+      return;
+    }
+
+    const html = items
+      .map((item: any) => {
+        const title = escapeHtml(item.meta?.title || '未命名页面');
+        const category = item.meta?.category ? `<span class="search-result__cat">${escapeHtml(item.meta.category)}</span>` : '';
+        const url = item.url || '/';
+        const excerpt = item.excerpt || '';
+        return `
+          <a class="search-result" href="${url}">
+            <div class="search-result__top">
+              <span class="search-result__title">${title}</span>
+              ${category}
+            </div>
+            <p class="search-result__excerpt">${excerpt}</p>
+            <span class="search-result__url">${escapeHtml(url)}</span>
+          </a>
+        `;
+      })
+      .join('');
+
+    resultsEl.innerHTML = `<div class="search-result-count">共找到 ${search.results.length} 条相关结果（展示前 ${items.length} 条）</div><div class="search-result-list">${html}</div>`;
+  }
+
+  window.addEventListener('nodechoice:open-search', openSearch);
+  backdrop?.addEventListener('click', closeSearch);
+  closeBtn?.addEventListener('click', closeSearch);
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      modal?.hidden ? openSearch() : closeSearch();
+    } else if (e.key === 'Escape' && modal && !modal.hidden) {
+      closeSearch();
+    }
+  });
+
+  input?.addEventListener('input', () => {
+    if (searchTimer) clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => runSearch(input.value), 160);
+  });
+
+  quickChips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const q = (chip as HTMLElement).dataset.query || '';
+      if (input) {
+        input.value = q;
+        input.focus();
+      }
+      runSearch(q);
+    });
+  });
+</script>
+
+<style>
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .search-modal[hidden] {
+    display: none;
+  }
+
+  .search-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1200;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: clamp(1rem, 6vh, 4rem) 1rem 1rem;
+  }
+
+  .search-modal__backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(48, 37, 34, 0.52);
+    backdrop-filter: blur(5px);
+  }
+
+  .search-modal__dialog {
+    position: relative;
+    width: 100%;
+    max-width: 720px;
+    max-height: 82vh;
+    background-color: var(--cream-pure);
+    border: 1px solid var(--cocoa-line);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lift);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .search-modal__header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.2rem;
+    background-color: var(--sea-salt);
+    color: var(--cocoa-dark);
+  }
+
+  .search-modal__input-wrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: var(--cocoa-dark);
+  }
+
+  .search-modal__input {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: var(--cocoa-dark);
+    font-size: 1rem;
+    font-family: inherit;
+    outline: none;
+  }
+
+  .search-modal__input::placeholder {
+    color: var(--cocoa-brown);
+    opacity: 0.72;
+  }
+
+  .search-modal__close {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    padding: 0.3rem 0.6rem;
+    border-radius: var(--radius-pill);
+    background: rgba(48, 37, 34, 0.1);
+    border: 1px solid var(--cocoa-line-strong);
+    color: var(--cocoa-dark);
+    cursor: pointer;
+  }
+
+  .search-modal__quick {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.7rem 1.2rem;
+    background-color: var(--cream-white);
+    border-bottom: 1px solid var(--cocoa-line);
+  }
+
+  .search-modal__quick-label {
+    font-size: 0.76rem;
+    color: var(--ink-muted);
+  }
+
+  .quick-chip {
+    border: 1px solid var(--cocoa-line);
+    background-color: var(--cream-pure);
+    color: var(--cocoa-dark);
+    font-size: 0.76rem;
+    padding: 0.22rem 0.65rem;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .quick-chip:hover {
+    background-color: var(--cocoa-dark);
+    color: var(--cream-white);
+    border-color: var(--cocoa-dark);
+  }
+
+  .search-modal__body {
+    padding: 1.05rem 1.2rem 1.35rem;
+    overflow-y: auto;
+    min-height: 180px;
+  }
+
+  .search-modal__hint {
+    color: var(--ink-muted);
+    font-size: 0.875rem;
+    margin: 0.5rem 0;
+  }
+
+  :global(.search-result-count) {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--cocoa-brown);
+    margin-bottom: 0.8rem;
+  }
+
+  :global(.search-result-list) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  :global(.search-result) {
+    display: block;
+    padding: 0.9rem 1.05rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--cocoa-line);
+    background-color: var(--cream-white);
+    text-decoration: none;
+  }
+
+  :global(.search-result:hover) {
+    border-color: var(--cocoa-dark);
+    background-color: rgba(169, 211, 213, 0.22);
+  }
+
+  :global(.search-result__top) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.35rem;
+  }
+
+  :global(.search-result__title) {
+    font-weight: 700;
+    color: var(--cocoa-dark);
+    font-size: 0.95rem;
+  }
+
+  :global(.search-result__cat) {
+    font-size: 0.72rem;
+    padding: 0.14rem 0.55rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--cocoa-dark);
+    color: var(--cream-white);
+    white-space: nowrap;
+  }
+
+  :global(.search-result__excerpt) {
+    margin: 0 0 0.35rem;
+    font-size: 0.84rem;
+    color: var(--ink-body);
+    line-height: 1.6;
+  }
+
+  :global(.search-result__excerpt mark) {
+    background-color: var(--sea-salt);
+    color: var(--cocoa-dark);
+    padding: 0 3px;
+    border-radius: 3px;
+  }
+
+  :global(.search-result__url) {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+  }
+</style>

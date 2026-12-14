@@ -1,0 +1,288 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { getAllAirports, type AirportData } from '@utils/airports';
+
+export async function getStaticPaths() {
+  const airports = await getAllAirports();
+  return airports.map((brand) => ({
+    params: { slug: brand.slug },
+    props: { brand },
+  }));
+}
+
+interface Props {
+  brand: AirportData;
+}
+
+const { brand } = Astro.props;
+const allAirports = await getAllAirports();
+const otherAirports = allAirports.filter((a) => a.slug !== brand.slug);
+const articles = await getCollection('articles');
+const reviewArticle = brand.reviewSlug ? articles.find((a) => a.id === brand.reviewSlug) : null;
+
+const hasValidRegUrl =
+  brand.ctaEnabled &&
+  brand.registrationUrl &&
+  brand.registrationUrl.startsWith('http');
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '品牌数据库', url: '/brands/' },
+  { name: brand.chineseName, url: `/airports/${brand.slug}/` },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: `${brand.chineseName}品牌档案与资料核验`,
+  description: brand.summary,
+  dateModified: brand.updatedAt,
+  inLanguage: 'zh-CN',
+  author: { '@type': 'Organization', name: '节点精选编辑部' },
+  publisher: { '@type': 'Organization', name: '节点精选' },
+};
+---
+
+<BaseLayout
+  title={`${brand.chineseName}品牌档案与核验资料｜节点精选`}
+  description={`${brand.chineseName}（${brand.brandCode}）机场品牌资料档案，涵盖套餐结构、线路类型、协议支持、客户端兼容性、优势局限与最近核验状态。`}
+  canonicalPath={`/airports/${brand.slug}/`}
+  breadcrumbs={breadcrumbs}
+  jsonLd={schema}
+>
+  <section class="band band--cocoa">
+    <div class="container">
+      <ol class="breadcrumbs">
+        {breadcrumbs.map((b, i) => (
+          <li>
+            {i < breadcrumbs.length - 1 ? <a href={b.url}>{b.name}</a> : <span>{b.name}</span>}
+          </li>
+        ))}
+      </ol>
+
+      <div class="dossier-head">
+        <div>
+          <div class="dossier-head__pills">
+            <span class="pill" data-pagefind-meta="category" style="background:rgba(169,211,213,0.2);color:#A9D3D5;">展示序位 #{String(brand.sortOrder).padStart(2, '0')}</span>
+            <span class="pill" style="background:rgba(246,241,234,0.12);color:#F6F1EA;">核验状态：{brand.verificationStatus}</span>
+            {brand.promoCode && (
+              <span class="pill mono" style="background:#A9D3D5;color:#302522;font-weight:700;">专属优惠码：{brand.promoCode}</span>
+            )}
+          </div>
+          <h1 class="dossier-title" data-pagefind-meta="title">{brand.chineseName}</h1>
+          <p class="dossier-summary">{brand.summary}</p>
+        </div>
+
+        <div class="dossier-actions">
+          {hasValidRegUrl ? (
+            <a href={brand.registrationUrl} class="btn btn--sea" rel="nofollow sponsored noopener noreferrer" target="_blank">
+              前往{brand.chineseName}官网注册 ↗
+            </a>
+          ) : (
+            <span class="btn btn--outline-sea" aria-disabled="true">注册链接：待核验接入</span>
+          )}
+          {reviewArticle && (
+            <a href={`/articles/${reviewArticle.id}/`} class="btn btn--outline-sea">阅读深度测评</a>
+          )}
+          <a href="/brands/#compare" class="btn btn--outline-sea">横向对比</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--cream">
+    <div class="container">
+      {brand.rankingReason && (
+        <div class="callout">
+          <strong>本期排在第 {brand.sortOrder} 位的原因：</strong>{brand.rankingReason}
+          {brand.promoCode && (
+            <span>（下单可用优惠码：<code class="mono">{brand.promoCode}</code>，折后实付以官方结账页为准。）</span>
+          )}
+        </div>
+      )}
+      <div class="callout" style="background-color: var(--mist-gray); border-left-color: var(--cocoa-brown);">
+        <strong>真实性与透明声明：</strong>套餐价格与优惠码依据 2026-12-14 一手录入资料展示；尚未核实的节点线路架构、协议明细与并发设备数均如实标注「待核验」，不虚构测速或延迟数据。
+      </div>
+
+      <div class="dossier-grid">
+        <div>
+          <h2>核心参数总览</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <tbody>
+                <tr><th>品牌名称</th><td>{brand.chineseName}（{brand.brandName}）</td></tr>
+                <tr><th>档案编号</th><td class="mono">{brand.brandCode}</td></tr>
+                <tr><th>官方网站</th><td>{brand.officialWebsite}</td></tr>
+                <tr><th>套餐价格区间</th><td>{brand.priceRange}</td></tr>
+                <tr><th>计费方式</th><td>{brand.billingTypes.join('、')}</td></tr>
+                <tr><th>流量额度与周期</th><td>{brand.trafficSummary} / {brand.trafficCycle}</td></tr>
+                <tr><th>线路类型</th><td>{brand.lineTypes.join('、')}</td></tr>
+                <tr><th>协议支持</th><td>{brand.protocols.join('、')}</td></tr>
+                <tr><th>客户端兼容性</th><td>{brand.clients.join('、')}</td></tr>
+                <tr><th>IP 类型</th><td>{brand.ipType}</td></tr>
+                <tr><th>套餐限制</th><td>{brand.planRestrictions}</td></tr>
+                <tr><th>资料来源</th><td>{brand.dataSource}</td></tr>
+                <tr><th>最后核验日期</th><td class="mono">{brand.lastVerifiedDate}</td></tr>
+                <tr><th>最近更新时间</th><td class="mono">{brand.updatedAt}</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 style="margin-top: 2.5rem;">套餐列表与计费观察</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>套餐名称</th>
+                  <th>价格</th>
+                  <th>计费方式</th>
+                  <th>流量额度</th>
+                  <th>重置周期</th>
+                  <th>设备限制</th>
+                  <th>备注</th>
+                </tr>
+              </thead>
+              <tbody>
+                {brand.plans.map((p) => (
+                  <tr>
+                    <td><strong>{p.name}</strong></td>
+                    <td>{p.price}</td>
+                    <td>{p.billingCycle}</td>
+                    <td>{p.traffic}</td>
+                    <td>{p.trafficCycle}</td>
+                    <td>{p.deviceLimit}</td>
+                    <td>{p.notes || '—'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div class="pros-cons">
+            <div class="pc-box">
+              <h3>建档特点与记录优势</h3>
+              <ul>
+                {brand.pros.map((item) => <li>{item}</li>)}
+              </ul>
+            </div>
+            <div class="pc-box pc-box--limit">
+              <h3>局限性与待核验事项</h3>
+              <ul>
+                {brand.limitations.map((item) => <li>{item}</li>)}
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <aside class="dossier-side">
+          <div class="side-box">
+            <h3>服务特点</h3>
+            <ul>
+              {brand.features.map((f) => <li>{f}</li>)}
+            </ul>
+          </div>
+
+          <div class="side-box">
+            <h3>适用关注人群</h3>
+            <ul>
+              {brand.suitableFor.map((s) => <li>{s}</li>)}
+            </ul>
+          </div>
+
+          <div class="side-box">
+            <h3>其他已收录品牌</h3>
+            <ul class="other-brands">
+              {otherAirports.map((a) => (
+                <li>
+                  <a href={`/airports/${a.slug}/`}>
+                    <strong>{a.chineseName}</strong>
+                    <span class="mono">{a.brandCode}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <a href="/corrections/" class="side-correction">提交资料纠错或补充 →</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .dossier-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+  .dossier-head__pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.9rem; }
+  .dossier-title { font-size: var(--text-3xl); margin-bottom: 0.75rem; }
+  .dossier-summary { max-width: 62ch; color: var(--ink-on-cocoa-muted); margin: 0; }
+  .dossier-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+
+  .dossier-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+    margin-top: 1.75rem;
+  }
+  @media (min-width: 980px) {
+    .dossier-grid { grid-template-columns: 1.55fr 0.75fr; }
+  }
+  .pros-cons {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  @media (min-width: 680px) {
+    .pros-cons { grid-template-columns: 1fr 1fr; }
+  }
+  .pc-box {
+    padding: 1.35rem;
+    border-radius: var(--radius-md);
+    background-color: rgba(169, 211, 213, 0.24);
+    border: 1px solid var(--cocoa-line);
+  }
+  .pc-box--limit { background-color: var(--mist-gray); }
+  .pc-box h3 { font-size: 1.02rem; margin-bottom: 0.75rem; }
+  .pc-box ul { margin: 0; padding-left: 1.2rem; font-size: 0.88rem; }
+  .pc-box li { margin-bottom: 0.4rem; }
+
+  .dossier-side { display: flex; flex-direction: column; gap: 1.25rem; }
+  .side-box {
+    padding: 1.3rem;
+    border-radius: var(--radius-md);
+    background-color: var(--cream-pure);
+    border: 1px solid var(--cocoa-line);
+  }
+  .side-box h3 {
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--cocoa-line);
+  }
+  .side-box ul { margin: 0; padding-left: 1.15rem; font-size: 0.87rem; }
+  .side-box li { margin-bottom: 0.45rem; }
+  .other-brands {
+    list-style: none;
+    padding-left: 0 !important;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 0.9rem !important;
+  }
+  .other-brands a {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.6rem 0.8rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--cream-white);
+    border: 1px solid var(--cocoa-line);
+  }
+  .other-brands a:hover { background-color: var(--sea-salt); }
+  .side-correction { display: inline-block; font-size: 0.84rem; font-weight: 600; }
+</style>

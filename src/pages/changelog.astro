@@ -1,0 +1,69 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { getAllAirports } from '@utils/airports';
+
+const airports = await getAllAirports();
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '更新记录', url: '/changelog/' },
+];
+---
+
+<BaseLayout
+  title="更新记录与品牌核验日志｜节点精选"
+  description="节点精选（nodechoice.blog）站点架构变更、文章发布与机场品牌资料核验历史记录。"
+  canonicalPath="/changelog/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="band band--mist">
+    <div class="container">
+      <ol class="breadcrumbs"><li><a href="/">首页</a></li><li><span>更新记录</span></li></ol>
+      <h1 class="page-h1" data-pagefind-meta="title">更新记录</h1>
+      <p class="page-lead">持续追踪站点内容建设与机场品牌档案的核验状态变更。</p>
+    </div>
+  </section>
+
+  <section class="band band--cream">
+    <div class="container prose" style="max-width: 860px;">
+      <h2>2026-12-14 · V1.0 站点正式建档上线</h2>
+      <ul>
+        <li>完成「节点精选（nodechoice.blog）」海盐蓝 × 黑可可原创视觉体系、四屏动态首页轮播与 24 组首页内容模块。</li>
+        <li>建立动态可扩展机场品牌数据库（<code>src/data/airports/</code>），首批建档 {airports.length} 个重点关注品牌（{airports.map((a) => a.chineseName).join('、')}），未核验参数统一标明「待核验」。</li>
+        <li>发布 44 篇独立技术专题、选购指南、客户端教程、故障排查与品牌独立档案观察文章。</li>
+        <li>集成 Pagefind 中文全站静态搜索、Sitemap、RSS、JSON-LD 结构化数据与 Bing IndexNow 提交脚本。</li>
+      </ul>
+
+      <h2>当前品牌核验状态一览</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>品牌</th>
+              <th>编号</th>
+              <th>核验状态</th>
+              <th>最后核验日期</th>
+              <th>档案更新时间</th>
+            </tr>
+          </thead>
+          <tbody>
+            {airports.map((a) => (
+              <tr>
+                <td><a href={`/airports/${a.slug}/`}>{a.chineseName}</a></td>
+                <td class="mono">{a.brandCode}</td>
+                <td><span class="pill pill--pending">{a.verificationStatus}</span></td>
+                <td class="mono">{a.lastVerifiedDate}</td>
+                <td class="mono">{a.updatedAt}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-h1 { font-size: var(--text-3xl); margin-bottom: 0.75rem; }
+  .page-lead { color: var(--ink-muted); margin: 0; }
+</style>

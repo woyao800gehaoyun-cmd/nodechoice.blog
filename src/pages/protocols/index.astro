@@ -1,0 +1,74 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '协议百科', url: '/protocols/' },
+];
+
+const protocols = [
+  { name: 'Shadowsocks (SS)', status: '活跃（AEAD / 2022）', href: '/articles/shadowsocks-airport-guide/', desc: '轻量级 SOCKS5 加密代理协议，现代 AEAD 与 Shadowsocks 2022 仍在中转与专线机场中被广泛采用。' },
+  { name: 'ShadowsocksR (SSR)', status: '已停止维护（历史）', href: '/articles/ssr-airport-guide/', desc: 'Shadowsocks 的早期衍生分支，原作者早已停止更新，当前仅作历史兼容了解，不建议作为新选型重点。' },
+  { name: 'V2Ray / VMess', status: '成熟稳定', href: '/articles/v2ray-airport-guide/', desc: '支持多传输层（WS / gRPC / TCP）与时间验证机制，生态成熟，部署与客户端支持覆盖全面。' },
+  { name: 'Trojan', status: '成熟主流', href: '/articles/trojan-airport-guide/', desc: '依托标准 TLS 加密隧道模拟正常 HTTPS 通信特征，架构精简，在中转与直连场景均表现稳健。' },
+  { name: 'VLESS (XTLS / Reality)', status: '新一代主流', href: '/articles/vless-protocol-guide/', desc: '轻量化无内置加密负载协议，配合 XTLS Reality 无需自备域名证书即可实现强抗探测传输。' },
+  { name: 'sing-box', status: '活跃核心平台', href: '/articles/sing-box-complete-guide/', desc: '新一代通用代理平台内核，统一支持 SS、VMess、VLESS、Trojan、Hysteria2、TUIC 与现代规则集。' },
+];
+---
+
+<BaseLayout
+  title="代理协议百科：SS、SSR、V2Ray、Trojan、VLESS与sing-box｜节点精选"
+  description="节点精选代理协议百科，系统对比 Shadowsocks、SSR、V2Ray/VMess、Trojan、VLESS 与 sing-box 的加密特性、维护状态与客户端兼容要求。"
+  canonicalPath="/protocols/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="band band--cocoa">
+    <div class="container">
+      <ol class="breadcrumbs">
+        <li><a href="/">首页</a></li>
+        <li><span>协议百科</span></li>
+      </ol>
+      <h1 class="page-h1" data-pagefind-meta="title">代理协议百科</h1>
+      <p class="page-lead">
+        协议决定加密开销、流量特征以及所需客户端内核。购买机场前核对协议支持，可以避免客户端无法导入或老内核报错。
+      </p>
+    </div>
+  </section>
+
+  <section class="band band--cream">
+    <div class="container">
+      <div class="proto-grid">
+        {protocols.map((p) => (
+          <a href={p.href} class="proto-card">
+            <div class="proto-card__top">
+              <strong>{p.name}</strong>
+              <span class={`pill ${p.status.includes('停止') ? 'pill--pending' : 'pill--verified'}`}>{p.status}</span>
+            </div>
+            <p>{p.desc}</p>
+            <span class="proto-card__more">进入协议指南 →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-h1 { font-size: var(--text-3xl); margin-bottom: 0.75rem; }
+  .page-lead { color: var(--ink-on-cocoa-muted); max-width: 64ch; margin: 0; }
+  .proto-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.25rem; }
+  .proto-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    border-radius: var(--radius-md);
+    background-color: var(--cream-pure);
+    border: 1px solid var(--cocoa-line);
+  }
+  .proto-card:hover { border-color: var(--cocoa-dark); transform: translateY(-3px); box-shadow: var(--shadow-soft); }
+  .proto-card__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; }
+  .proto-card__top strong { font-size: 1.15rem; color: var(--cocoa-dark); }
+  .proto-card p { margin: 0; font-size: 0.88rem; color: var(--ink-muted); flex: 1; }
+  .proto-card__more { font-size: 0.84rem; font-weight: 600; color: var(--cocoa-dark); }
+</style>

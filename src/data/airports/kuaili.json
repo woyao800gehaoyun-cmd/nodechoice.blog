@@ -1,0 +1,94 @@
+{
+  "slug": "kuaili",
+  "brandName": "快狸",
+  "chineseName": "快狸",
+  "brandCode": "NC-003",
+  "summary": "快狸位列节点精选本期收录展示第 3 位。主打 15 元/月（50G）低门槛入门，向上细分为小狸（22元 100G）、灵狸（35元 250G）、夜狸（95元 500G）与天狸（180元 1T）五档月付，其中 35 元 250G 灵狸档性价比非常突出，优惠码 kl888。",
+  "officialWebsite": "以官方注册入口为准",
+  "registrationUrl": "https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY",
+  "promoCode": "kl888",
+  "recommendedPlan": "灵狸套餐（35元/月 · 250G）或基础套餐（15元/月 · 50G）",
+  "rankingReason": "排在第 3 位主要看中其精准的中轻度月付梯度：15 元 50G 降低了新手试错成本，而 35 元 250G 的「灵狸」档单 GB 折合仅约 0.14 元，非常契合大多数人每月 150–250G 的实际消耗区间，叠加优惠码 kl888 表现均衡。",
+  "plans": [
+    {
+      "name": "基础套餐",
+      "price": "15元/月（折前）",
+      "billingCycle": "月付",
+      "traffic": "50G",
+      "trafficCycle": "按月重置",
+      "deviceLimit": "待核验",
+      "notes": "15 元低门槛月付试水档，适合轻度网页查阅"
+    },
+    {
+      "name": "小狸",
+      "price": "22元/月（折前）",
+      "billingCycle": "月付",
+      "traffic": "100G",
+      "trafficCycle": "按月重置",
+      "deviceLimit": "待核验",
+      "notes": "标准百 G 档位，日常办公与轻度视频适用"
+    },
+    {
+      "name": "灵狸（甜点档）",
+      "price": "35元/月（折前）",
+      "billingCycle": "月付",
+      "traffic": "250G",
+      "trafficCycle": "按月重置",
+      "deviceLimit": "待核验",
+      "notes": "快狸性价比最突出的主力档位，单 GB 成本约 0.14 元"
+    },
+    {
+      "name": "夜狸",
+      "price": "95元/月（折前）",
+      "billingCycle": "月付",
+      "traffic": "500G",
+      "trafficCycle": "按月重置",
+      "deviceLimit": "待核验",
+      "notes": "面向大流量高频使用人群"
+    },
+    {
+      "name": "天狸",
+      "price": "180元/月（折前）",
+      "billingCycle": "月付",
+      "traffic": "1T",
+      "trafficCycle": "按月重置",
+      "deviceLimit": "待核验",
+      "notes": "月度 1T 顶配档位"
+    }
+  ],
+  "priceRange": "15元–180元/月",
+  "billingTypes": ["月付"],
+  "trafficSummary": "50G–1T/月",
+  "trafficCycle": "按月重置",
+  "lineTypes": ["待核验"],
+  "protocols": ["待核验"],
+  "clients": ["Clash Verge", "V2RayN", "Shadowrocket", "v2rayNG"],
+  "ipType": "待核验",
+  "features": [
+    "15 元起步月付门槛低，适合不想一次投入年付的谨慎型读者",
+    "灵狸档 35 元/月 250G 是整条产品线的核心甜点价位",
+    "专属优惠码 kl888，覆盖全系列五档月付方案"
+  ],
+  "suitableFor": [
+    "习惯按月灵活付费、不想绑定年付周期的日常用户",
+    "每月流量需求稳定在 150–250G 左右的影音与开发用户"
+  ],
+  "pros": [
+    "五档月付划分清晰（50G / 100G / 250G / 500G / 1T），不容易买多浪费",
+    "35 元 250G 档位单价优势明显，是中度使用者的实用选择",
+    "15 元入门试错成本很低"
+  ],
+  "limitations": [
+    "暂未提供百元以内限时年付小包或不限时一次性流量包",
+    "500G（95元）与 1T（180元）高阶档位单价高于极连云同类档位；具体线路与协议明细待核验"
+  ],
+  "planRestrictions": "具体节点倍率与设备并发限制以官方后台为准（待核验）",
+  "dataSource": "用户提供的一手套餐与注册资料（2026-12-14 录入）",
+  "verificationStatus": "部分核验",
+  "lastVerifiedDate": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "featured": true,
+  "ctaEnabled": true,
+  "sortOrder": 3,
+  "reviewSlug": "kuaili-review"
+}

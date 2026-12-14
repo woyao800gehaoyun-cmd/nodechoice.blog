@@ -1,0 +1,188 @@
+---
+import BrandLogo from '@components/BrandLogo.astro';
+import { FOOTER_LEGAL_LINKS } from '@data/navigation/nav';
+---
+
+<footer class="site-footer">
+  <div class="footer-accent-line" aria-hidden="true"></div>
+  <div class="container">
+    <div class="footer-grid">
+      <!-- 第一栏：节点精选品牌介绍 -->
+      <div class="footer-col footer-col--brand">
+        <a href="/" aria-label="节点精选首页">
+          <BrandLogo variant="on-cocoa" />
+        </a>
+        <p class="footer-slogan">找到适合你的网络节点。</p>
+        <p class="footer-about">
+          节点精选（nodechoice.blog）是一份以海岸编辑视角持续维护的中文网络节点图鉴，聚焦机场品牌资料核验、线路技术解析、代理协议科普与全平台客户端使用指南，帮助读者减少信息差，理性做出选择。
+        </p>
+        <div class="footer-meta">
+          <span class="mono">nodechoice.blog</span>
+          <a href="/rss.xml" class="footer-rss">RSS 订阅</a>
+        </div>
+      </div>
+
+      <!-- 第二栏：机场推荐与品牌数据库 -->
+      <div class="footer-col">
+        <h3 class="footer-heading">机场推荐与品牌数据库</h3>
+        <ul class="footer-links">
+          <li><a href="/articles/2026-airport-recommendation-guide/">2026机场推荐完整指南</a></li>
+          <li><a href="/articles/2026-ladder-recommendation-guide/">2026梯子推荐完整指南</a></li>
+          <li><a href="/ranking/">机场排行榜与透明说明</a></li>
+          <li><a href="/brands/">全部机场品牌数据库</a></li>
+          <li><a href="/brands/#compare">机场品牌并排对比工具</a></li>
+          <li><a href="/articles/airport-plan-billing-guide/">机场套餐与流量计费指南</a></li>
+          <li><a href="/articles/airport-brand-verification-guide/">机场品牌资料核验指南</a></li>
+        </ul>
+      </div>
+
+      <!-- 第三栏：线路知识与客户端教程 -->
+      <div class="footer-col">
+        <h3 class="footer-heading">线路知识与客户端教程</h3>
+        <ul class="footer-links">
+          <li><a href="/lines/">中转、BGP、直连与专线图鉴</a></li>
+          <li><a href="/articles/native-ip-airport-guide/">原生IP、家宽IP与住宅IP专题</a></li>
+          <li><a href="/protocols/">SS / SSR / V2Ray / Trojan / VLESS / sing-box</a></li>
+          <li><a href="/clients/#windows">Windows 客户端（Clash Verge / V2RayN）</a></li>
+          <li><a href="/clients/#macos">macOS 与 Linux 客户端指南</a></li>
+          <li><a href="/clients/#ios">iOS 小火箭 / Quantumult X / Stash</a></li>
+          <li><a href="/faq/">连接失败与订阅失效排查中心</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <nav class="footer-legal" aria-label="站点政策与辅助链接">
+        {FOOTER_LEGAL_LINKS.map((link) => (
+          <a href={link.href}>{link.label}</a>
+        ))}
+      </nav>
+      <p class="footer-copy">
+        © 2026 节点精选（nodechoice.blog）· 资料仅供技术研究与网络选型参考，商业展示顺序不构成客观性能排名。
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background-color: var(--cocoa-dark);
+    color: var(--ink-on-cocoa-muted);
+    padding-top: clamp(3.5rem, 6vw, 4.75rem);
+    padding-bottom: 2.25rem;
+    position: relative;
+  }
+
+  .footer-accent-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--sea-salt), var(--sea-salt-deep), var(--cocoa-brown));
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    padding-bottom: 2.75rem;
+    border-bottom: 1px solid rgba(246, 241, 234, 0.12);
+  }
+
+  @media (min-width: 860px) {
+    .footer-grid {
+      grid-template-columns: 1.45fr 1fr 1fr;
+      gap: 3.25rem;
+    }
+  }
+
+  .footer-slogan {
+    margin: 1.15rem 0 0.7rem;
+    color: var(--sea-salt);
+    font-weight: 600;
+    font-size: 1.05rem;
+  }
+
+  .footer-about {
+    font-size: 0.875rem;
+    line-height: 1.8;
+    margin-bottom: 1.25rem;
+    color: var(--ink-on-cocoa-muted);
+  }
+
+  .footer-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.78rem;
+    color: var(--sea-salt);
+  }
+
+  .footer-rss {
+    padding: 0.22rem 0.7rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(169, 211, 213, 0.45);
+    color: var(--sea-salt);
+  }
+
+  .footer-rss:hover {
+    background-color: var(--sea-salt);
+    color: var(--cocoa-dark);
+  }
+
+  .footer-heading {
+    color: var(--cream-white);
+    font-size: 0.96rem;
+    margin-bottom: 1.1rem;
+    padding-bottom: 0.55rem;
+    border-bottom: 1px solid rgba(169, 211, 213, 0.25);
+  }
+
+  .footer-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .footer-links a {
+    color: var(--ink-on-cocoa-muted);
+    font-size: 0.875rem;
+  }
+
+  .footer-links a:hover {
+    color: var(--sea-salt);
+  }
+
+  .footer-bottom {
+    padding-top: 1.65rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+  }
+
+  .footer-legal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    font-size: 0.82rem;
+  }
+
+  .footer-legal a {
+    color: var(--sea-salt);
+  }
+
+  .footer-legal a:hover {
+    color: var(--cream-white);
+  }
+
+  .footer-copy {
+    margin: 0;
+    font-size: 0.78rem;
+    color: var(--ink-on-cocoa-muted);
+  }
+</style>

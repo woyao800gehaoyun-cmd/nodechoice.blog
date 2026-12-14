@@ -1,0 +1,287 @@
+---
+import type { AirportData } from '@utils/airports';
+
+interface Props {
+  airports: AirportData[];
+  instanceId?: string;
+}
+
+const { airports, instanceId = 'brand-compare' } = Astro.props;
+
+const allLines = Array.from(new Set(airports.flatMap((a) => a.lineTypes)));
+const allProtocols = Array.from(new Set(airports.flatMap((a) => a.protocols)));
+const allClients = Array.from(new Set(airports.flatMap((a) => a.clients)));
+const allBilling = Array.from(new Set(airports.flatMap((a) => a.billingTypes)));
+---
+
+<div class="compare-widget" data-compare-widget={instanceId}>
+  <div class="compare-filters">
+    <div class="filter-field">
+      <label for={`${instanceId}-q`}>品牌检索</label>
+      <input
+        id={`${instanceId}-q`}
+        type="search"
+        placeholder="输入品牌名称..."
+        data-filter="query"
+      />
+    </div>
+
+    <div class="filter-field">
+      <label for={`${instanceId}-line`}>线路类型</label>
+      <select id={`${instanceId}-line`} data-filter="line">
+        <option value="">全部线路</option>
+        {allLines.map((v) => <option value={v}>{v}</option>)}
+      </select>
+    </div>
+
+    <div class="filter-field">
+      <label for={`${instanceId}-proto`}>协议支持</label>
+      <select id={`${instanceId}-proto`} data-filter="protocol">
+        <option value="">全部协议</option>
+        {allProtocols.map((v) => <option value={v}>{v}</option>)}
+      </select>
+    </div>
+
+    <div class="filter-field">
+      <label for={`${instanceId}-client`}>客户端兼容</label>
+      <select id={`${instanceId}-client`} data-filter="client">
+        <option value="">全部客户端</option>
+        {allClients.map((v) => <option value={v}>{v}</option>)}
+      </select>
+    </div>
+
+    <div class="filter-field">
+      <label for={`${instanceId}-billing`}>计费方式</label>
+      <select id={`${instanceId}-billing`} data-filter="billing">
+        <option value="">月付 / 年付 / 一次性</option>
+        {allBilling.map((v) => <option value={v}>{v}</option>)}
+      </select>
+    </div>
+
+    <div class="filter-actions">
+      <button type="button" class="btn btn--outline-cocoa btn--sm" data-action="reset">重置筛选</button>
+    </div>
+  </div>
+
+  <div class="compare-meta-bar">
+    <span data-result-count>共收录 {airports.length} 个品牌，当前显示 {airports.length} 个</span>
+    <span class="compare-disclosure">默认按商业展示序位排列，非客观性能排名；未核验项如实标注「待核验」。</span>
+  </div>
+
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>对比</th>
+          <th>品牌</th>
+          <th>套餐价格</th>
+          <th>流量与周期</th>
+          <th>线路类型</th>
+          <th>协议支持</th>
+          <th>客户端兼容</th>
+          <th>IP 类型</th>
+          <th>套餐限制</th>
+          <th>最近核验</th>
+        </tr>
+      </thead>
+      <tbody data-brand-tbody>
+        {airports.map((b) => (
+          <tr
+            data-brand-row
+            data-slug={b.slug}
+            data-name={`${b.chineseName} ${b.brandName} ${b.brandCode}`.toLowerCase()}
+            data-lines={b.lineTypes.join('|')}
+            data-protocols={b.protocols.join('|')}
+            data-clients={b.clients.join('|')}
+            data-billing={b.billingTypes.join('|')}
+          >
+            <td>
+              <input
+                type="checkbox"
+                class="compare-check"
+                aria-label={`勾选对比 ${b.chineseName}`}
+                data-compare-slug={b.slug}
+                checked
+              />
+            </td>
+            <td>
+              <a href={`/airports/${b.slug}/`} class="brand-cell-link">
+                <strong>{b.chineseName}</strong>
+              </a>
+            </td>
+            <td>{b.priceRange}</td>
+            <td>{b.trafficSummary} / {b.trafficCycle}</td>
+            <td>{b.lineTypes.join('、')}</td>
+            <td>{b.protocols.join('、')}</td>
+            <td>{b.clients.join('、')}</td>
+            <td>{b.ipType}</td>
+            <td>{b.planRestrictions}</td>
+            <td>
+              <span class={`pill ${b.verificationStatus === '已核验' ? 'pill--verified' : 'pill--pending'}`}>
+                {b.lastVerifiedDate}
+              </span>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="compare-selected-bar">
+    <span data-selected-summary>已勾选 {airports.length} 个品牌用于并排对照</span>
+    <button type="button" class="btn btn--cocoa btn--sm" data-action="toggle-selected">仅看已勾选品牌</button>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-compare-widget]').forEach((root) => {
+    const qInput = root.querySelector<HTMLInputElement>('[data-filter="query"]');
+    const lineSel = root.querySelector<HTMLSelectElement>('[data-filter="line"]');
+    const protoSel = root.querySelector<HTMLSelectElement>('[data-filter="protocol"]');
+    const clientSel = root.querySelector<HTMLSelectElement>('[data-filter="client"]');
+    const billingSel = root.querySelector<HTMLSelectElement>('[data-filter="billing"]');
+    const resetBtn = root.querySelector<HTMLButtonElement>('[data-action="reset"]');
+    const toggleSelBtn = root.querySelector<HTMLButtonElement>('[data-action="toggle-selected"]');
+    const countEl = root.querySelector<HTMLElement>('[data-result-count]');
+    const selectedSummary = root.querySelector<HTMLElement>('[data-selected-summary]');
+    const rows = Array.from(root.querySelectorAll<HTMLTableRowElement>('[data-brand-row]'));
+    let onlyChecked = false;
+
+    function applyFilter() {
+      const q = (qInput?.value || '').trim().toLowerCase();
+      const line = lineSel?.value || '';
+      const proto = protoSel?.value || '';
+      const client = clientSel?.value || '';
+      const billing = billingSel?.value || '';
+
+      let visible = 0;
+      let checkedCount = 0;
+
+      rows.forEach((row) => {
+        const cb = row.querySelector<HTMLInputElement>('.compare-check');
+        const isChecked = Boolean(cb?.checked);
+        if (isChecked) checkedCount++;
+
+        const matchQ = !q || (row.dataset.name || '').includes(q);
+        const matchLine = !line || (row.dataset.lines || '').split('|').includes(line);
+        const matchProto = !proto || (row.dataset.protocols || '').split('|').includes(proto);
+        const matchClient = !client || (row.dataset.clients || '').split('|').includes(client);
+        const matchBilling = !billing || (row.dataset.billing || '').split('|').includes(billing);
+        const matchChecked = !onlyChecked || isChecked;
+
+        const show = matchQ && matchLine && matchProto && matchClient && matchBilling && matchChecked;
+        row.hidden = !show;
+        if (show) visible++;
+      });
+
+      if (countEl) countEl.textContent = `共收录 ${rows.length} 个品牌，当前显示 ${visible} 个`;
+      if (selectedSummary) selectedSummary.textContent = `已勾选 ${checkedCount} 个品牌用于并排对照`;
+    }
+
+    [qInput, lineSel, protoSel, clientSel, billingSel].forEach((el) => {
+      el?.addEventListener('input', applyFilter);
+      el?.addEventListener('change', applyFilter);
+    });
+
+    rows.forEach((row) => {
+      row.querySelector('.compare-check')?.addEventListener('change', applyFilter);
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      if (qInput) qInput.value = '';
+      if (lineSel) lineSel.value = '';
+      if (protoSel) protoSel.value = '';
+      if (clientSel) clientSel.value = '';
+      if (billingSel) billingSel.value = '';
+      onlyChecked = false;
+      if (toggleSelBtn) toggleSelBtn.textContent = '仅看已勾选品牌';
+      rows.forEach((r) => {
+        const cb = r.querySelector<HTMLInputElement>('.compare-check');
+        if (cb) cb.checked = true;
+      });
+      applyFilter();
+    });
+
+    toggleSelBtn?.addEventListener('click', () => {
+      onlyChecked = !onlyChecked;
+      toggleSelBtn.textContent = onlyChecked ? '显示全部符合筛选品牌' : '仅看已勾选品牌';
+      applyFilter();
+    });
+  });
+</script>
+
+<style>
+  .compare-widget {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  .compare-filters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 0.9rem;
+    padding: 1.25rem;
+    border-radius: var(--radius-md);
+    background-color: var(--mist-gray);
+    border: 1px solid var(--cocoa-line);
+    align-items: end;
+  }
+
+  .filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .filter-field label {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--cocoa-dark);
+  }
+
+  .filter-field input,
+  .filter-field select {
+    width: 100%;
+    padding: 0.52rem 0.7rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--cocoa-line-strong);
+    background-color: var(--cream-pure);
+    color: var(--cocoa-dark);
+    font-size: 0.85rem;
+    font-family: inherit;
+  }
+
+  .compare-meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+  }
+
+  .compare-disclosure {
+    color: var(--cocoa-brown);
+  }
+
+  .brand-cell-link {
+    color: var(--cocoa-dark);
+  }
+
+  .brand-cell-link:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--sea-salt-deep);
+  }
+
+  .compare-selected-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-size: 0.85rem;
+    color: var(--ink-body);
+  }
+</style>

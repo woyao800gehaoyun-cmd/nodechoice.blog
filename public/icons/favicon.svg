@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#A9D3D5"/>
+  <!-- 海岸潮汐曲面 -->
+  <path d="M0 44C16 36 30 50 48 40C55 36 60 32 64 29V64H0V44Z" fill="#83BFC4" fill-opacity="0.55"/>
+  <!-- 黑可可选择路径与坐标节点 -->
+  <path d="M16 42C24 28 34 22 48 20" stroke="#302522" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M22 48C32 42 40 36 48 20" stroke="#493B35" stroke-width="1.6" stroke-dasharray="3 3" stroke-linecap="round"/>
+  <circle cx="16" cy="42" r="3.6" fill="#F6F1EA" stroke="#302522" stroke-width="2"/>
+  <circle cx="22" cy="48" r="2.6" fill="#302522"/>
+  <rect x="43.5" y="15.5" width="9" height="9" rx="2" transform="rotate(45 48 20)" fill="#302522" stroke="#F6F1EA" stroke-width="1.8"/>
+</svg>

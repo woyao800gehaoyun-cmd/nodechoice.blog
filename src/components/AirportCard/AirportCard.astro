@@ -1,0 +1,239 @@
+---
+import type { AirportData } from '@utils/airports';
+
+interface Props {
+  brand: AirportData;
+  featured?: boolean;
+}
+
+const { brand, featured = false } = Astro.props;
+const isVerified = brand.verificationStatus === '已核验' || brand.verificationStatus === '部分核验';
+const hasRegUrl = brand.ctaEnabled && brand.registrationUrl?.startsWith('http');
+---
+
+<article class={`brand-folio ${featured ? 'brand-folio--lead' : ''}`}>
+  <div class="brand-folio__top">
+    <span class="brand-folio__rank mono">NO.{String(brand.sortOrder).padStart(2, '0')}</span>
+    <div class="brand-folio__badges">
+      {brand.promoCode && (
+        <span class="promo-chip mono">优惠码 {brand.promoCode}</span>
+      )}
+      <span class={`pill ${isVerified ? 'pill--verified' : 'pill--pending'}`}>
+        {brand.verificationStatus}
+      </span>
+    </div>
+  </div>
+
+  <h3 class="brand-folio__name">
+    <a href={`/airports/${brand.slug}/`}>{brand.chineseName}</a>
+  </h3>
+  <p class="brand-folio__summary">{brand.summary}</p>
+
+  {brand.recommendedPlan && (
+    <div class="brand-folio__rec">
+      <span>主推方案：</span>
+      <strong>{brand.recommendedPlan}</strong>
+    </div>
+  )}
+
+  <dl class="brand-folio__facts">
+    <div>
+      <dt>折前价位</dt>
+      <dd>{brand.priceRange}</dd>
+    </div>
+    <div>
+      <dt>计费形态</dt>
+      <dd>{brand.billingTypes.join(' / ')}</dd>
+    </div>
+    <div>
+      <dt>流量范围</dt>
+      <dd>{brand.trafficSummary}</dd>
+    </div>
+    <div>
+      <dt>专属优惠码</dt>
+      <dd class="mono">{brand.promoCode || '暂无'}</dd>
+    </div>
+  </dl>
+
+  <div class="brand-folio__actions">
+    {hasRegUrl && (
+      <a
+        href={brand.registrationUrl}
+        class={`btn btn--sm ${featured ? 'btn--sea' : 'btn--cocoa'}`}
+        rel="nofollow sponsored noopener noreferrer"
+        target="_blank"
+      >
+        前往官网 ↗
+      </a>
+    )}
+    <a
+      href={`/airports/${brand.slug}/`}
+      class={`btn btn--sm ${featured ? 'btn--outline-sea' : 'btn--outline-cocoa'}`}
+    >
+      完整套餐
+    </a>
+    {brand.reviewSlug && (
+      <a
+        href={`/articles/${brand.reviewSlug}/`}
+        class={`btn btn--sm ${featured ? 'btn--outline-sea' : 'btn--outline-cocoa'}`}
+      >
+        深度测评
+      </a>
+    )}
+  </div>
+</article>
+
+<style>
+  .brand-folio {
+    background-color: var(--cream-pure);
+    border: 1px solid var(--cocoa-line);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    color: var(--ink-body);
+    transition: transform 280ms var(--ease-editorial), box-shadow 280ms var(--ease-editorial), border-color 280ms;
+  }
+
+  .brand-folio:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lift);
+    border-color: var(--cocoa-dark);
+  }
+
+  .brand-folio--lead {
+    background-color: var(--cocoa-dark);
+    border-color: var(--cocoa-dark);
+    color: var(--ink-on-cocoa);
+    padding: clamp(1.75rem, 3vw, 2.25rem);
+  }
+
+  .brand-folio--lead:hover {
+    border-color: var(--sea-salt);
+  }
+
+  .brand-folio__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .brand-folio__rank {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--cocoa-brown);
+  }
+
+  .brand-folio--lead .brand-folio__rank {
+    color: var(--sea-salt);
+  }
+
+  .brand-folio__badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .promo-chip {
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.72rem;
+    font-weight: 600;
+    background-color: var(--sea-salt);
+    color: var(--cocoa-dark);
+  }
+
+  .brand-folio--lead .pill--verified,
+  .brand-folio--lead .pill--pending {
+    background-color: rgba(246, 241, 234, 0.14);
+    color: var(--cream-white);
+  }
+
+  .brand-folio__name {
+    margin: 0;
+    font-size: 1.38rem;
+  }
+
+  .brand-folio--lead .brand-folio__name {
+    font-size: clamp(1.7rem, 2.5vw, 2.15rem);
+  }
+
+  .brand-folio__name a {
+    color: var(--cocoa-dark);
+  }
+
+  .brand-folio--lead .brand-folio__name a {
+    color: var(--cream-white);
+  }
+
+  .brand-folio__summary {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: var(--ink-muted);
+    flex: 1;
+  }
+
+  .brand-folio--lead .brand-folio__summary {
+    color: var(--ink-on-cocoa-muted);
+    font-size: 0.94rem;
+  }
+
+  .brand-folio__rec {
+    padding: 0.6rem 0.85rem;
+    border-radius: var(--radius-sm);
+    background-color: rgba(169, 211, 213, 0.28);
+    font-size: 0.82rem;
+    color: var(--cocoa-dark);
+  }
+
+  .brand-folio--lead .brand-folio__rec {
+    background-color: rgba(169, 211, 213, 0.18);
+    color: var(--sea-salt);
+  }
+
+  .brand-folio__facts {
+    margin: 0;
+    padding: 0.9rem 1rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--cream-white);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem 0.9rem;
+  }
+
+  .brand-folio--lead .brand-folio__facts {
+    background-color: var(--cocoa-brown);
+  }
+
+  .brand-folio__facts dt {
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+  }
+
+  .brand-folio--lead .brand-folio__facts dt {
+    color: var(--ink-on-cocoa-muted);
+  }
+
+  .brand-folio__facts dd {
+    margin: 0.12rem 0 0;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--cocoa-dark);
+  }
+
+  .brand-folio--lead .brand-folio__facts dd {
+    color: var(--sea-salt);
+  }
+
+  .brand-folio__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-top: 0.25rem;
+  }
+</style>

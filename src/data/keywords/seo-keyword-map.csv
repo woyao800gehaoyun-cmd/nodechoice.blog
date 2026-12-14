@@ -1,0 +1,53 @@
+关键词,主关键词,辅助关键词,搜索意图,页面类型,目标URL,所属内容集群,关联页面,优化状态
+2026机场推荐,2026机场推荐,"机场推荐,机场推荐2026,机场哪个好,稳定机场推荐,高速机场推荐,性价比机场推荐",商业调研/导航,首页,/,核心推荐,/articles/2026-airport-recommendation-guide/|/ranking/|/brands/,已部署
+机场推荐2026,2026机场推荐,"2026机场推荐完整指南,机场选择指南,机场购买指南,机场品牌推荐",商业调研/指南,支柱文章,/articles/2026-airport-recommendation-guide/,核心推荐,/|/ranking/|/articles/airport-plan-billing-guide/,已部署
+2026梯子推荐,2026梯子推荐,"梯子推荐,科学上网梯子,多平台梯子选择",商业调研/指南,支柱文章,/articles/2026-ladder-recommendation-guide/,核心推荐,/articles/2026-airport-recommendation-guide/|/clients/,已部署
+机场排行榜,机场排行榜,"机场排名,综合机场排行,月付机场,年付机场",商业对比,专题页,/ranking/,核心推荐,/brands/|/articles/airport-ranking-selection-guide/,已部署
+机场排名,机场排行榜,"机场排行榜与选择指南,机场评测标准,商业展示说明",信息/对比,支柱文章,/articles/airport-ranking-selection-guide/,核心推荐,/ranking/|/brands/,已部署
+机场品牌大全,机场品牌大全,"机场品牌数据库,机场品牌推荐,机场品牌资料",导航/数据库,专题页,/brands/,品牌数据库,/articles/airport-brand-directory-guide/|/airports/muguang/,已部署
+机场评测,机场品牌大全,"机场品牌深度评测,品牌资料核验,机场对比",商业调研,长文,/articles/airport-brand-directory-guide/,品牌数据库,/brands/|/articles/airport-brand-verification-guide/,已部署
+机场对比,机场对比,"机场品牌对比指南,套餐对比,线路对比",商业对比,长文,/articles/airport-brand-comparison-guide/,品牌数据库,/brands/#compare|/ranking/,已部署
+机场购买指南,机场套餐,"机场套餐,机场流量,机场月付,机场年付,机场选择指南",交易前研究,长文,/articles/airport-plan-billing-guide/,核心推荐,/articles/2026-airport-recommendation-guide/|/ranking/,已部署
+机场线路区别,机场线路,"中转线路,BGP线路,直连线路,IPLC,IEPL",信息/技术,专题页,/lines/,线路图鉴,/articles/transit-airport-guide/|/articles/bgp-airport-guide/|/articles/direct-airport-guide/,已部署
+中转机场,中转机场,"中转线路,国内中转转发,中转机场推荐",技术/选购,专题文章,/articles/transit-airport-guide/,线路图鉴,/lines/|/articles/transit-vs-direct-airport/,已部署
+BGP机场,BGP机场,"BGP线路,BGP和普通线路区别,多线BGP",技术/选购,专题文章,/articles/bgp-airport-guide/,线路图鉴,/lines/|/articles/transit-airport-guide/,已部署
+直连机场,直连机场,"直连线路,普通直连,优化直连",技术/选购,专题文章,/articles/direct-airport-guide/,线路图鉴,/lines/|/articles/transit-vs-direct-airport/,已部署
+IPLC机场,IPLC与IEPL,"IEPL机场,专线机场,IPLC和IEPL线路区别",技术/对比,专题文章,/articles/iplc-vs-iepl-lines/,线路图鉴,/lines/|/articles/transit-airport-guide/,已部署
+中转和直连哪个好,中转与直连对比,"中转机场对比直连机场,线路选择建议",决策对比,专题文章,/articles/transit-vs-direct-airport/,线路图鉴,/articles/transit-airport-guide/|/articles/direct-airport-guide/,已部署
+原生IP机场,原生IP机场,"原生IP,机场IP类型,流媒体解锁原理",技术/选购,专题文章,/articles/native-ip-airport-guide/,IP类型,/articles/native-vs-residential-ip/|/lines/,已部署
+家宽IP机场,家宽IP机场,"家庭宽带IP,家宽节点,ISP住宅带宽",技术/选购,专题文章,/articles/home-broadband-ip-airport-guide/,IP类型,/articles/residential-ip-airport-guide/|/articles/native-vs-residential-ip/,已部署
+住宅IP机场,住宅IP机场,"住宅IP和机房IP区别,静态住宅IP,双ISP",技术/选购,专题文章,/articles/residential-ip-airport-guide/,IP类型,/articles/native-vs-residential-ip/|/articles/home-broadband-ip-airport-guide/,已部署
+原生IP和住宅IP区别,原生IP和住宅IP区别,"机房IP机场,数据中心IP,住宅IP和机房IP区别",技术对比,专题文章,/articles/native-vs-residential-ip/,IP类型,/articles/native-ip-airport-guide/|/articles/residential-ip-airport-guide/,已部署
+机场协议区别,机场协议,"SS和V2Ray哪个好,Trojan和V2Ray区别,代理协议对比",信息/技术,专题页,/protocols/,协议百科,/articles/shadowsocks-airport-guide/|/articles/v2ray-airport-guide/|/articles/trojan-airport-guide/,已部署
+SS机场,SS机场,"Shadowsocks机场,SS协议,SS和V2Ray哪个好",技术/选购,专题文章,/articles/shadowsocks-airport-guide/,协议百科,/protocols/|/articles/ssr-airport-guide/,已部署
+SSR机场,SSR机场,"ShadowsocksR机场,SSR协议现状",技术/历史,专题文章,/articles/ssr-airport-guide/,协议百科,/protocols/|/articles/shadowsocks-airport-guide/,已部署
+V2Ray机场,V2Ray机场,"VMess机场,V2Ray订阅,V2Ray核心原理",技术/选购,专题文章,/articles/v2ray-airport-guide/,协议百科,/protocols/|/articles/vless-protocol-guide/,已部署
+Trojan机场,Trojan机场,"Trojan和V2Ray区别,TLS伪装协议",技术/选购,专题文章,/articles/trojan-airport-guide/,协议百科,/protocols/|/articles/v2ray-airport-guide/,已部署
+VLESS机场,VLESS协议,"VLESS,XTLS,Reality协议指南",技术/进阶,专题文章,/articles/vless-protocol-guide/,协议百科,/protocols/|/articles/v2ray-airport-guide/,已部署
+sing-box机场,sing-box,"sing-box协议核心,多协议通用内核",技术/指南,专题文章,/articles/sing-box-complete-guide/,协议百科,/protocols/|/articles/sing-box-client-tutorial/,已部署
+机场客户端选择,客户端中心,"Windows机场,Mac机场,Android机场,iOS机场,Linux机场",导航/工具,专题页,/clients/,客户端中心,/guides/|/articles/clash-airport-guide/,已部署
+Clash机场,Clash机场,"Clash订阅,Clash机场推荐与使用指南,规则分流",指南/教程,支柱文章,/articles/clash-airport-guide/,客户端中心,/articles/clash-verge-tutorial/|/articles/clash-meta-tutorial/,已部署
+Windows机场,Windows机场客户端,"机场Windows客户端,Windows代理客户端,Windows机场推荐",平台指南,平台教程,/articles/windows-airport-clients-guide/,Windows专题,/clients/#windows|/articles/clash-verge-tutorial/|/articles/v2rayn-tutorial/,已部署
+Clash Verge机场,Clash Verge,"Clash Verge Rev,Clash Verge完整教程,Windows与Mac通用",实操教程,客户端教程,/articles/clash-verge-tutorial/,Windows专题,/articles/windows-airport-clients-guide/|/articles/clash-meta-tutorial/,已部署
+Clash Meta机场,Clash Meta,"Mihomo内核,Clash Meta使用教程,新协议兼容",实操教程,客户端教程,/articles/clash-meta-tutorial/,Windows专题,/articles/clash-verge-tutorial/|/articles/clash-airport-guide/,已部署
+Clash for Windows机场,Clash for Windows,"CFW历史版本,停止维护说明,迁移替代指南",历史/兼容,客户端教程,/articles/clash-for-windows-legacy-guide/,Windows专题,/articles/clash-verge-tutorial/|/articles/windows-airport-clients-guide/,已部署
+V2RayN机场,V2RayN,"v2rayN订阅,V2RayN使用教程,Windows轻量客户端",实操教程,客户端教程,/articles/v2rayn-tutorial/,Windows专题,/articles/windows-airport-clients-guide/|/articles/v2ray-airport-guide/,已部署
+Mac机场,Mac机场客户端,"机场Mac客户端,macOS机场,Mac代理客户端,Mac机场订阅,Mac Clash客户端,Mac V2Ray客户端",平台指南,平台教程,/articles/mac-airport-clients-guide/,Mac专题,/clients/#macos|/articles/clash-verge-tutorial/|/articles/stash-tutorial/,已部署
+Android机场,Android机场客户端,"安卓机场,机场安卓客户端,安卓梯子推荐,Android代理客户端,安卓Clash机场",平台指南,平台教程,/articles/android-airport-clients-guide/,Android专题,/clients/#android|/articles/v2rayng-tutorial/,已部署
+v2rayNG机场,v2rayNG,"v2rayNG订阅,v2rayNG使用教程,安卓代理客户端",实操教程,客户端教程,/articles/v2rayng-tutorial/,Android专题,/articles/android-airport-clients-guide/|/articles/v2ray-airport-guide/,已部署
+iOS机场,iOS机场客户端,"iPhone机场,机场iPhone客户端,iOS代理客户端,苹果机场客户端",平台指南,平台教程,/articles/ios-airport-clients-guide/,iOS专题,/clients/#ios|/articles/shadowrocket-tutorial/|/articles/quantumult-x-tutorial/,已部署
+Shadowrocket机场,Shadowrocket,"小火箭机场,小火箭订阅,Shadowrocket订阅,Shadowrocket小火箭完整教程",实操教程,客户端教程,/articles/shadowrocket-tutorial/,iOS专题,/articles/ios-airport-clients-guide/|/articles/airport-subscription-import-tutorial/,已部署
+Quantumult X机场,Quantumult X,"圈X教程,Quantumult X完整教程,分流重写策略",实操教程,客户端教程,/articles/quantumult-x-tutorial/,iOS专题,/articles/ios-airport-clients-guide/|/articles/stash-tutorial/,已部署
+Stash机场,Stash,"Stash完整教程,iOS Clash规则客户端",实操教程,客户端教程,/articles/stash-tutorial/,iOS专题,/articles/ios-airport-clients-guide/|/articles/clash-airport-guide/,已部署
+Linux机场,Linux机场客户端,"Linux代理客户端,Linux机场订阅,Linux代理配置,Linux客户端教程,liunx机场(常见拼写别名)",平台指南,平台教程,/articles/linux-airport-clients-guide/,Linux专题,/clients/#linux|/articles/sing-box-client-tutorial/,已部署
+sing-box客户端教程,sing-box客户端,"sing-box配置,Linux与跨平台TUN模式",实操教程,客户端教程,/articles/sing-box-client-tutorial/,Linux专题,/articles/sing-box-complete-guide/|/articles/linux-airport-clients-guide/,已部署
+机场订阅导入,机场订阅,"机场订阅导入教程,订阅转换,节点配置,机场兼容性",实操教程,新手教程,/articles/airport-subscription-import-tutorial/,使用教程,/guides/|/articles/airport-subscription-failed-troubleshooting/,已部署
+机场连接失败,机场连接失败,"机场连接失败排查,机场测速原理,代理无法上网",故障排查,排查指南,/articles/airport-connection-failed-troubleshooting/,故障排查,/faq/|/articles/airport-subscription-failed-troubleshooting/,已部署
+机场订阅失效,机场订阅失效,"机场订阅失效排查,订阅更新失败,节点无法刷新",故障排查,排查指南,/articles/airport-subscription-failed-troubleshooting/,故障排查,/faq/|/articles/airport-subscription-import-tutorial/,已部署
+机场品牌资料核验,机场品牌资料核验,"机场核验标准,机场防坑指南,资料核验流程",方法论,专题文章,/articles/airport-brand-verification-guide/,品牌数据库,/brands/|/about/,已部署
+光年梯,光年梯,"光年梯评测,光年梯套餐,光年梯优惠码GNT80,光年梯89元年付",品牌查询,品牌档案与测评,/airports/guangnianti/,品牌数据库,/articles/guangnianti-review/|/brands/|/ranking/,已部署
+极连云,极连云,"极连云评测,极连云套餐,极连云优惠码JLY888,极连云96元年付",品牌查询,品牌档案与测评,/airports/jilianyun/,品牌数据库,/articles/jilianyun-review/|/brands/|/ranking/,已部署
+快狸,快狸,"快狸评测,快狸套餐,快狸优惠码kl888,快狸灵狸",品牌查询,品牌档案与测评,/airports/kuaili/,品牌数据库,/articles/kuaili-review/|/brands/|/ranking/,已部署
+速界,速界,"速界评测,速界套餐,速界优惠码sujie888,速界极速版",品牌查询,品牌档案与测评,/airports/sujie/,品牌数据库,/articles/sujie-review/|/brands/|/ranking/,已部署
+边缘节点,边缘节点,"边缘节点评测,边缘节点套餐,边缘节点优惠码xk808",品牌查询,品牌档案与测评,/airports/bianyuan/,品牌数据库,/articles/bianyuan-review/|/brands/|/ranking/,已部署
+可信云,可信云,"可信云评测,可信云套餐,可信云优惠码kxy80,可信云旗舰版",品牌查询,品牌档案与测评,/airports/kexinyun/,品牌数据库,/articles/kexinyun-review/|/brands/|/ranking/,已部署

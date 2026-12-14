@@ -1,0 +1,150 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { getAllAirports } from '@utils/airports';
+
+const airports = await getAllAirports();
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '机场排行榜', url: '/ranking/' },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: '2026机场排行榜（商业展示与收录索引）',
+  numberOfItems: airports.length,
+  itemListElement: airports.map((b, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: b.chineseName,
+    url: `https://nodechoice.blog/airports/${b.slug}/`,
+  })),
+};
+---
+
+<BaseLayout
+  title="2026机场排行榜与选择指南｜节点精选"
+  description="节点精选2026机场排行榜专题页，透明披露商业展示序位与核验原则，提供月付机场、年付机场、中转机场、BGP机场与直连机场分类指引。"
+  canonicalPath="/ranking/"
+  breadcrumbs={breadcrumbs}
+  jsonLd={schema}
+>
+  <section class="band band--mist">
+    <div class="container">
+      <ol class="breadcrumbs">
+        <li><a href="/">首页</a></li>
+        <li><span>机场排行榜</span></li>
+      </ol>
+      <h1 class="page-h1" data-pagefind-meta="title">2026机场排行榜</h1>
+      <p class="page-lead">
+        不同于把商业推广包装成「实测第一」的传统榜单，节点精选以对比优先的方式呈现所有收录品牌，明确公开商业展示序位，不生成虚假综合评分。
+      </p>
+      <div class="rank-jump">
+        <a href="#monthly" class="btn btn--outline-cocoa btn--sm">月付机场</a>
+        <a href="#yearly" class="btn btn--outline-cocoa btn--sm">年付机场</a>
+        <a href="/articles/transit-airport-guide/" class="btn btn--outline-cocoa btn--sm">中转机场</a>
+        <a href="/articles/bgp-airport-guide/" class="btn btn--outline-cocoa btn--sm">BGP机场</a>
+        <a href="/articles/direct-airport-guide/" class="btn btn--outline-cocoa btn--sm">直连机场</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--cream">
+    <div class="container">
+      <div class="callout">
+        <strong>本期排序逻辑与透明披露：</strong>当前 6 家收录品牌按 <strong>光年梯（第 1）→ 极连云（第 2）→ 快狸（第 3）→ 速界（第 4）→ 边缘节点（第 5）→ 可信云（第 6）</strong> 排序展示。排位综合考量入门门槛、限时年付/不限时计费弹性、主流月付甜点档性价比与品牌定位，<strong>同时属于站点商业展示顺序，不构成对任何地区的绝对测速承诺</strong>。
+      </div>
+
+      <h2>2026 六大收录品牌总览对照</h2>
+      <div class="table-wrap" style="margin-bottom: 2.75rem;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>排名</th>
+              <th>品牌名称</th>
+              <th>主推方案</th>
+              <th>折前价位</th>
+              <th>专属优惠码</th>
+              <th>计费方式</th>
+              <th>直达与测评</th>
+            </tr>
+          </thead>
+          <tbody>
+            {airports.map((b) => (
+              <tr>
+                <td class="mono"><strong>#{String(b.sortOrder).padStart(2, '0')}</strong></td>
+                <td><a href={`/airports/${b.slug}/`}><strong>{b.chineseName}</strong></a></td>
+                <td>{b.recommendedPlan || '—'}</td>
+                <td>{b.priceRange}</td>
+                <td><span class="pill mono">{b.promoCode || '暂无'}</span></td>
+                <td>{b.billingTypes.join(' / ')}</td>
+                <td>
+                  <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+                    {b.ctaEnabled && b.registrationUrl.startsWith('http') && (
+                      <a href={b.registrationUrl} rel="nofollow sponsored noopener noreferrer" target="_blank">官网 ↗</a>
+                    )}
+                    {b.reviewSlug && <a href={`/articles/${b.reviewSlug}/`}>测评 →</a>}
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="rank-sections">
+        <article class="rank-card" id="monthly">
+          <h3>月付机场选择要点</h3>
+          <p>月付套餐适合新手或首次接触新品牌的用户。即使线路在特定时段波动，也可在周期结束后无负担切换。重点关注流量重置日期与超额规则。</p>
+          <a href="/articles/airport-plan-billing-guide/">阅读套餐与流量计费指南 →</a>
+        </article>
+
+        <article class="rank-card" id="yearly">
+          <h3>年付机场风险评估</h3>
+          <p>年付虽然折算月均成本较低，但本质是向服务商预付长期资金。选择年付前应先通过 1–3 个月月付验证高峰期稳定性与公告透明度。</p>
+          <a href="/articles/airport-ranking-selection-guide/">阅读机场排行榜与选择指南 →</a>
+        </article>
+
+        <article class="rank-card rank-card--sea" id="lines-ref">
+          <h3>按线路类型筛选</h3>
+          <p>不同地区的宽带运营商对直连和中转的体验差异明显，建议结合本地运营商阅读对应线路专题：</p>
+          <div class="rank-links">
+            <a href="/articles/transit-airport-guide/">中转机场指南</a>
+            <a href="/articles/bgp-airport-guide/">BGP机场指南</a>
+            <a href="/articles/direct-airport-guide/">直连机场指南</a>
+            <a href="/articles/iplc-vs-iepl-lines/">IPLC/IEPL专线区别</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-h1 { font-size: var(--text-3xl); margin-bottom: 0.75rem; }
+  .page-lead { color: var(--ink-body); max-width: 64ch; margin-bottom: 1.5rem; }
+  .rank-jump { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .rank-sections {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem;
+  }
+  .rank-card {
+    padding: 1.5rem;
+    border-radius: var(--radius-md);
+    background-color: var(--cream-pure);
+    border: 1px solid var(--cocoa-line);
+  }
+  .rank-card--sea { background-color: var(--sea-salt); }
+  .rank-card h3 { margin-bottom: 0.6rem; }
+  .rank-card p { font-size: 0.9rem; color: var(--ink-body); }
+  .rank-links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.6rem; }
+  .rank-links a {
+    font-size: 0.82rem;
+    padding: 0.28rem 0.7rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--cream-pure);
+    border: 1px solid var(--cocoa-line);
+  }
+</style>

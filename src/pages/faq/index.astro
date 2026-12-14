@@ -1,0 +1,120 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '故障排查与常见问题', url: '/faq/' },
+];
+
+const faqs = [
+  {
+    q: '导入机场订阅链接后提示拉取失败或空白怎么办？',
+    a: '常见原因包括：本地网络临时无法直连订阅域名、客户端 User-Agent 与服务商面板格式不匹配、套餐已到期或流量耗尽、或者旧客户端不支持最新协议字段。建议先核对客户端是否为活跃版本（如 Clash Verge Rev / v2rayNG / Shadowrocket）。',
+  },
+  {
+    q: '节点延迟测试有数值，但浏览器完全打不开网页是什么原因？',
+    a: '优先检查四点：1）系统代理开关或 TUN 模式是否真正开启；2）浏览器是否安装了 SwitchyOmega 等扩展导致代理端口冲突；3）操作系统时间是否与标准时间偏差超过 90 秒；4）本地 DNS 缓存或 IPv6 优先级是否引发解析异常。',
+  },
+  {
+    q: '为什么同一家机场，白天很流畅而晚上 8 点到 11 点变卡？',
+    a: '晚高峰是国内三大运营商国际出口最拥堵的时段。如果使用的是普通公网直连线路，跨网丢包和抖动会明显放大；使用具备国内中转入口、多线 BGP 或专线通道的节点，通常能显著缓解晚高峰拥堵。',
+  },
+  {
+    q: '订阅转换安全吗？什么时候需要用到订阅转换？',
+    a: '当你购买的机场仅提供通用 Base64 订阅，而你使用的是 Clash 或 sing-box 客户端时，可能需要格式转换。建议优先使用服务商官方自带的客户端专属订阅链接，或在本地自建转换服务。',
+  },
+  {
+    q: '旧版 Clash for Windows 还能继续用吗？',
+    a: 'Clash for Windows 已于 2023 年底停止维护，且其旧内核不支持 VLESS Reality、Hysteria2 等现代协议。为了避免安全漏洞与订阅解析报错，建议迁移至持续更新的 Clash Verge Rev 或 V2RayN。',
+  },
+  {
+    q: '如何判断一个机场宣传的「原生IP」「住宅IP」是否属实？',
+    a: '不能仅看商家文案。接入节点后可通过多个独立 IP 数据库交叉查询 ASN 归属、注册国家与使用类型（Hosting/ISP），同时关注平台风控反馈。',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<BaseLayout
+  title="故障排查与常见问题（连接失败、订阅失效、兼容排查）｜节点精选"
+  description="节点精选故障排查与常见问题中心，覆盖机场连接失败、订阅失效、配置导入报错、客户端兼容性及晚高峰卡顿的系统定位方法。"
+  canonicalPath="/faq/"
+  breadcrumbs={breadcrumbs}
+  jsonLd={faqSchema}
+>
+  <section class="band band--sea">
+    <div class="container">
+      <ol class="breadcrumbs">
+        <li><a href="/">首页</a></li>
+        <li><span>故障排查</span></li>
+      </ol>
+      <h1 class="page-h1" data-pagefind-meta="title">故障排查与常见问题</h1>
+      <p class="page-lead">按症状快速定位代理连接失败、订阅更新超时、系统代理冲突与旧内核不兼容问题。</p>
+    </div>
+  </section>
+
+  <section class="band band--cream">
+    <div class="container">
+      <div class="diag-links">
+        <a href="/articles/airport-connection-failed-troubleshooting/" class="diag-box diag-box--cocoa">
+          <h2>机场连接失败排查指南</h2>
+          <p>按网络层、系统代理层、时钟与 DNS 层逐步定位无法上网的根因。</p>
+        </a>
+        <a href="/articles/airport-subscription-failed-troubleshooting/" class="diag-box">
+          <h2>机场订阅失效排查指南</h2>
+          <p>解决订阅拉取 403/502/超时、YAML 解析报错与 UA 兼容问题。</p>
+        </a>
+        <a href="/articles/airport-subscription-import-tutorial/" class="diag-box">
+          <h2>机场订阅导入完整教程</h2>
+          <p>一文看懂 Clash、V2RayN、Shadowrocket 与 sing-box 的正确导入流程。</p>
+        </a>
+      </div>
+
+      <h2 style="margin-top: 2.75rem; margin-bottom: 1.25rem;">高频问答汇总</h2>
+      <div class="faq-stack">
+        {faqs.map((item) => (
+          <details class="faq-card" open>
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-h1 { font-size: var(--text-3xl); margin-bottom: 0.75rem; }
+  .page-lead { color: var(--cocoa-brown); max-width: 62ch; margin: 0; }
+  .diag-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.15rem; }
+  .diag-box {
+    padding: 1.45rem;
+    border-radius: var(--radius-md);
+    background-color: var(--cream-pure);
+    border: 1px solid var(--cocoa-line);
+  }
+  .diag-box:hover { border-color: var(--cocoa-dark); transform: translateY(-2px); }
+  .diag-box--cocoa { background-color: var(--cocoa-dark); color: var(--cream-white); border-color: var(--cocoa-dark); }
+  .diag-box--cocoa h2 { color: var(--sea-salt); }
+  .diag-box--cocoa p { color: var(--ink-on-cocoa-muted); }
+  .diag-box h2 { font-size: 1.15rem; margin-bottom: 0.45rem; }
+  .diag-box p { font-size: 0.86rem; color: var(--ink-muted); margin: 0; }
+  .faq-stack { display: flex; flex-direction: column; gap: 0.85rem; }
+  .faq-card {
+    background-color: var(--cream-pure);
+    border: 1px solid var(--cocoa-line);
+    border-radius: var(--radius-md);
+    padding: 1.1rem 1.3rem;
+  }
+  .faq-card summary { font-weight: 700; color: var(--cocoa-dark); cursor: pointer; }
+  .faq-card p { margin: 0.75rem 0 0; font-size: 0.92rem; color: var(--ink-body); }
+</style>

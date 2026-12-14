@@ -1,0 +1,487 @@
+@import './tokens.css';
+
+/* ==========================================================================
+   V2.0 全局重置与海岸编辑杂志排版
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-sans);
+  color: var(--ink-body);
+  background-color: var(--cream-white);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.8;
+  font-size: var(--text-base);
+  background-color: var(--cream-white);
+  color: var(--ink-body);
+  overflow-x: clip;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: var(--cocoa-dark);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-editorial),
+    border-color var(--duration-fast) var(--ease-editorial),
+    background-color var(--duration-fast) var(--ease-editorial),
+    transform var(--duration-fast) var(--ease-editorial);
+}
+
+a:hover {
+  color: var(--cocoa-brown);
+}
+
+:focus-visible {
+  outline: 2px solid var(--cocoa-dark);
+  outline-offset: 3px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--cocoa-dark);
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+  margin-top: 0;
+  font-weight: 700;
+}
+
+p {
+  margin-top: 0;
+  margin-bottom: 1.15em;
+}
+
+code,
+pre,
+.mono {
+  font-family: var(--font-mono);
+}
+
+/* ==========================================================================
+   容器与色带系统（海盐蓝 35% · 奶油白/雾灰 40% · 黑可可 25%）
+   ========================================================================== */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.container--wide {
+  max-width: var(--container-wide);
+}
+
+.band {
+  padding-block: clamp(3.5rem, 6.5vw, 6rem);
+  position: relative;
+}
+
+.band--sea {
+  background-color: var(--sea-salt);
+  color: var(--cocoa-dark);
+}
+
+.band--sea-deep {
+  background-color: var(--sea-salt-deep);
+  color: var(--cocoa-dark);
+}
+
+.band--cream {
+  background-color: var(--cream-white);
+  color: var(--ink-body);
+}
+
+.band--mist {
+  background-color: var(--mist-gray);
+  color: var(--ink-body);
+}
+
+.band--cocoa {
+  background-color: var(--cocoa-dark);
+  color: var(--ink-on-cocoa);
+}
+
+.band--cocoa h1,
+.band--cocoa h2,
+.band--cocoa h3,
+.band--cocoa h4 {
+  color: var(--cream-white);
+}
+
+.band--cocoa a {
+  color: var(--sea-salt);
+}
+
+.band--cocoa a:hover {
+  color: var(--cream-white);
+}
+
+/* ==========================================================================
+   交互按钮体系（精致圆角胶囊 / 杂志线框）
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.78rem 1.55rem;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  text-decoration: none;
+  transition: transform var(--duration-fast) var(--ease-editorial),
+    background-color var(--duration-fast) var(--ease-editorial),
+    border-color var(--duration-fast) var(--ease-editorial),
+    color var(--duration-fast) var(--ease-editorial),
+    box-shadow var(--duration-fast) var(--ease-editorial);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn--cocoa {
+  background-color: var(--cocoa-dark);
+  color: var(--cream-white);
+  border-color: var(--cocoa-dark);
+}
+
+.btn--cocoa:hover {
+  background-color: var(--cocoa-brown);
+  border-color: var(--cocoa-brown);
+  color: var(--cream-white);
+  box-shadow: 0 10px 24px rgba(48, 37, 34, 0.2);
+}
+
+.btn--sea {
+  background-color: var(--sea-salt);
+  color: var(--cocoa-dark);
+  border-color: var(--sea-salt);
+}
+
+.btn--sea:hover {
+  background-color: var(--sea-salt-soft);
+  color: var(--cocoa-dark);
+}
+
+.btn--outline-cocoa {
+  background-color: transparent;
+  color: var(--cocoa-dark);
+  border-color: var(--cocoa-dark);
+}
+
+.btn--outline-cocoa:hover {
+  background-color: var(--cocoa-dark);
+  color: var(--cream-white);
+}
+
+.btn--outline-sea {
+  background-color: transparent;
+  color: var(--sea-salt);
+  border-color: rgba(169, 211, 213, 0.65);
+}
+
+.btn--outline-sea:hover {
+  background-color: var(--sea-salt);
+  color: var(--cocoa-dark);
+}
+
+.btn--sm {
+  padding: 0.52rem 1.05rem;
+  font-size: 0.8125rem;
+}
+
+/* 状态标签（克制使用） */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.68rem;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  line-height: 1.4;
+  background-color: rgba(169, 211, 213, 0.34);
+  color: var(--cocoa-dark);
+}
+
+.pill--cocoa {
+  background-color: var(--cocoa-dark);
+  color: var(--cream-white);
+}
+
+.pill--pending {
+  background-color: var(--status-pending-bg);
+  color: var(--status-pending-fg);
+}
+
+.pill--verified {
+  background-color: var(--status-verified-bg);
+  color: var(--status-verified-fg);
+}
+
+/* ==========================================================================
+   编辑式表格与面包屑
+   ========================================================================== */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--cocoa-line);
+  background-color: var(--cream-pure);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+  text-align: left;
+}
+
+.data-table th,
+.data-table td {
+  padding: 0.95rem 1.1rem;
+  border-bottom: 1px solid rgba(48, 37, 34, 0.09);
+  vertical-align: top;
+}
+
+.data-table th {
+  font-weight: 600;
+  color: var(--cocoa-dark);
+  background-color: rgba(169, 211, 213, 0.26);
+  white-space: nowrap;
+}
+
+.data-table tbody tr:hover td {
+  background-color: rgba(169, 211, 213, 0.1);
+}
+
+.data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--text-xs);
+  color: var(--cocoa-brown);
+  margin: 0 0 1.35rem;
+  list-style: none;
+  padding: 0;
+}
+
+.breadcrumbs li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.breadcrumbs li:not(:last-child)::after {
+  content: '/';
+  opacity: 0.45;
+}
+
+.band--cocoa .breadcrumbs {
+  color: var(--ink-on-cocoa-muted);
+}
+
+.callout {
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--radius-md);
+  background-color: rgba(169, 211, 213, 0.22);
+  border-left: 3px solid var(--cocoa-dark);
+  font-size: var(--text-sm);
+  color: var(--ink-body);
+  margin-block: 1.65rem;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 9999;
+  padding: 0.65rem 1.1rem;
+  background: var(--cocoa-dark);
+  color: var(--cream-white);
+  border-radius: var(--radius-xs);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* 滚动视口渐显（自然轻量） */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 640ms var(--ease-editorial), transform 640ms var(--ease-editorial);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================================================
+   文章正文排版（奶油白纸感阅读体验）
+   ========================================================================== */
+.prose {
+  font-size: var(--text-md);
+  line-height: 1.9;
+  color: var(--ink-body);
+}
+
+.prose h2 {
+  font-size: clamp(1.42rem, 2.3vw, 1.78rem);
+  margin-top: 2.75rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--cocoa-line);
+  scroll-margin-top: calc(var(--header-height) + 1.5rem);
+}
+
+.prose h3 {
+  font-size: clamp(1.15rem, 1.7vw, 1.35rem);
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  color: var(--cocoa-brown);
+  scroll-margin-top: calc(var(--header-height) + 1.5rem);
+}
+
+.prose h4 {
+  font-size: 1.05rem;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.45rem;
+  margin-bottom: 1.3rem;
+}
+
+.prose li {
+  margin-bottom: 0.45rem;
+}
+
+.prose blockquote {
+  margin: 1.75rem 0;
+  padding: 1.15rem 1.4rem;
+  background-color: rgba(169, 211, 213, 0.22);
+  border-left: 3px solid var(--cocoa-dark);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--cocoa-dark);
+}
+
+.prose blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-block: 1.8rem;
+  font-size: var(--text-sm);
+  display: block;
+  overflow-x: auto;
+  border: 1px solid var(--cocoa-line);
+  border-radius: var(--radius-sm);
+  background: var(--cream-pure);
+}
+
+.prose th,
+.prose td {
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid rgba(48, 37, 34, 0.1);
+  text-align: left;
+}
+
+.prose th {
+  background-color: rgba(169, 211, 213, 0.28);
+  font-weight: 600;
+  color: var(--cocoa-dark);
+  white-space: nowrap;
+}
+
+.prose pre {
+  padding: 1.15rem 1.35rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--cocoa-dark) !important;
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  margin-block: 1.6rem;
+}
+
+.prose :not(pre) > code {
+  padding: 0.16rem 0.42rem;
+  border-radius: 4px;
+  background-color: rgba(48, 37, 34, 0.08);
+  color: var(--cocoa-dark);
+  font-size: 0.88em;
+}
+
+.prose strong {
+  color: var(--cocoa-dark);
+}
+
+.prose a {
+  color: var(--cocoa-dark);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--sea-salt-deep);
+  text-decoration-thickness: 1.5px;
+}
+
+.prose a:hover {
+  background-color: rgba(169, 211, 213, 0.35);
+}

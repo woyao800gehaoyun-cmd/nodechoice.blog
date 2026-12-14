@@ -1,0 +1,113 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '线路图鉴', url: '/lines/' },
+];
+
+const lineGuides = [
+  { title: '中转机场完整指南', href: '/articles/transit-airport-guide/', desc: '解析国内入口转发原理、高峰抗丢包机制与流量倍率结构。' },
+  { title: 'BGP机场完整指南', href: '/articles/bgp-airport-guide/', desc: '理解多线 BGP 智能选路与三网跨网优化的真实作用。' },
+  { title: '直连机场完整指南', href: '/articles/direct-airport-guide/', desc: '普通直连与 CN2 GIA / CMIN2 / 9929 优化直连的区别与适用场景。' },
+  { title: 'IPLC和IEPL线路区别', href: '/articles/iplc-vs-iepl-lines/', desc: '从传输层架构、延迟抖动与带宽成本拆解两大专线概念。' },
+  { title: '中转与直连机场哪个好', href: '/articles/transit-vs-direct-airport/', desc: '按预算、所在运营商与使用时段给出清晰的线路决策框架。' },
+];
+
+const ipGuides = [
+  { title: '原生IP机场指南', href: '/articles/native-ip-airport-guide/', desc: '区分广播 IP 与原生 IP，理解流媒体与地区内容识别逻辑。' },
+  { title: '家宽IP机场指南', href: '/articles/home-broadband-ip-airport-guide/', desc: '家庭宽带 IP 的特征、上行带宽限制与适用业务边界。' },
+  { title: '住宅IP机场指南', href: '/articles/residential-ip-airport-guide/', desc: '静态住宅 IP、双 ISP 与共享池污染的识别和核验思路。' },
+  { title: '原生IP和住宅IP区别', href: '/articles/native-vs-residential-ip/', desc: '一张表讲清数据中心 IP、原生 IP 与住宅/家宽 IP 的关系。' },
+];
+---
+
+<BaseLayout
+  title="机场线路图鉴：中转、BGP、直连、IPLC、IEPL与IP类型｜节点精选"
+  description="节点精选线路图鉴专题，系统整理中转机场、BGP线路、直连线路、IPLC与IEPL专线，以及原生IP、家宽IP、住宅IP的区别与选型参考。"
+  canonicalPath="/lines/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="band band--sea">
+    <div class="container">
+      <ol class="breadcrumbs">
+        <li><a href="/">首页</a></li>
+        <li><span>线路图鉴</span></li>
+      </ol>
+      <h1 class="page-h1" data-pagefind-meta="title">机场线路与 IP 类型图鉴</h1>
+      <p class="page-lead">
+        看懂数据包如何穿越跨境链路抵达目标站点，就能迅速识别营销话术，选出真正契合本地宽带的线路方案。
+      </p>
+    </div>
+  </section>
+
+  <section class="band band--cream">
+    <div class="container">
+      <h2 class="sub-h2">传输线路专题</h2>
+      <div class="line-list">
+        {lineGuides.map((g, i) => (
+          <a href={g.href} class="line-entry">
+            <span class="mono line-entry__num">{String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <h3>{g.title}</h3>
+              <p>{g.desc}</p>
+            </div>
+            <span class="line-entry__go">阅读 →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--mist" id="ip-types">
+    <div class="container">
+      <h2 class="sub-h2">落地 IP 属性专题</h2>
+      <div class="ip-grid">
+        {ipGuides.map((g) => (
+          <a href={g.href} class="ip-card">
+            <h3>{g.title}</h3>
+            <p>{g.desc}</p>
+            <span class="ip-card__go">进入解析 →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-h1 { font-size: var(--text-3xl); margin-bottom: 0.75rem; }
+  .page-lead { color: var(--cocoa-brown); max-width: 62ch; margin: 0; }
+  .sub-h2 { font-size: var(--text-2xl); margin-bottom: 1.5rem; }
+  .line-list { display: flex; flex-direction: column; gap: 0.85rem; }
+  .line-entry {
+    display: grid;
+    grid-template-columns: 36px 1fr auto;
+    gap: 1rem;
+    align-items: center;
+    padding: 1.35rem 1.5rem;
+    border-radius: var(--radius-md);
+    background-color: var(--cream-pure);
+    border: 1px solid var(--cocoa-line);
+  }
+  .line-entry:hover { background-color: rgba(169, 211, 213, 0.25); transform: translateX(4px); }
+  .line-entry__num { font-size: 0.84rem; color: var(--ink-muted); }
+  .line-entry h3 { font-size: 1.15rem; margin-bottom: 0.25rem; }
+  .line-entry p { margin: 0; font-size: 0.88rem; color: var(--ink-muted); }
+  .line-entry__go { font-size: 0.84rem; font-weight: 600; white-space: nowrap; }
+
+  .ip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.15rem; }
+  .ip-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    padding: 1.4rem;
+    border-radius: var(--radius-md);
+    background-color: var(--cream-pure);
+    border: 1px solid var(--cocoa-line);
+  }
+  .ip-card:hover { border-color: var(--cocoa-dark); transform: translateY(-3px); }
+  .ip-card h3 { font-size: 1.12rem; margin: 0; }
+  .ip-card p { font-size: 0.86rem; color: var(--ink-muted); margin: 0; flex: 1; }
+  .ip-card__go { font-size: 0.84rem; font-weight: 600; }
+</style>

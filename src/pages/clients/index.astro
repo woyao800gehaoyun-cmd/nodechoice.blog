@@ -1,0 +1,152 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '客户端中心', url: '/clients/' },
+];
+
+const platforms = [
+  {
+    id: 'windows',
+    os: 'Windows',
+    guideHref: '/articles/windows-airport-clients-guide/',
+    summary: '桌面端最成熟的代理生态，优先选择活跃维护的 Mihomo / Xray / sing-box 图形客户端。',
+    clients: [
+      { name: 'Clash Verge (Clash Verge Rev)', status: '活跃维护', kernel: 'Mihomo (Clash Meta)', href: '/articles/clash-verge-tutorial/', note: '跨平台图形界面，支持 TUN、规则覆写与现代协议。' },
+      { name: 'V2RayN', status: '活跃维护', kernel: 'Xray / sing-box / Mihomo', href: '/articles/v2rayn-tutorial/', note: 'Windows 老牌轻量工具，多核心自由切换。' },
+      { name: 'Clash Meta (Mihomo)', status: '活跃核心', kernel: 'Mihomo', href: '/articles/clash-meta-tutorial/', note: '原 Clash 内核的社区继任者，兼容 VLESS Reality 与 Hysteria2。' },
+      { name: 'Clash for Windows (CFW)', status: '已停止维护（历史）', kernel: '原版 Clash（已归档）', href: '/articles/clash-for-windows-legacy-guide/', note: '2023 年底已停更，不再推荐新装，请阅读迁移指南。' },
+    ],
+  },
+  {
+    id: 'macos',
+    os: 'macOS',
+    guideHref: '/articles/mac-airport-clients-guide/',
+    summary: '全面适配 Apple Silicon（M 系列）与 Intel Mac，兼顾开源免费客户端与商业原生应用。',
+    clients: [
+      { name: 'Clash Verge Rev', status: '活跃维护', kernel: 'Mihomo', href: '/articles/clash-verge-tutorial/', note: '开源免费，支持 macOS 系统代理与 TUN 虚拟网卡。' },
+      { name: 'Stash (macOS)', status: '商业维护', kernel: 'Clash 规则兼容', href: '/articles/stash-tutorial/', note: '原生 Swift 界面，可与 iOS 端同步配置。' },
+      { name: 'sing-box', status: '活跃维护', kernel: 'sing-box', href: '/articles/sing-box-client-tutorial/', note: '适合需要统一配置格式与轻量运行环境的进阶用户。' },
+    ],
+  },
+  {
+    id: 'android',
+    os: 'Android',
+    guideHref: '/articles/android-airport-clients-guide/',
+    summary: '安卓端开放度高，支持分应用代理、快捷磁贴与多内核灵活切换。',
+    clients: [
+      { name: 'v2rayNG', status: '活跃维护', kernel: 'Xray-core', href: '/articles/v2rayng-tutorial/', note: '安卓装机量最高的开源客户端之一，对 VLESS / VMess / Trojan 支持极佳。' },
+      { name: 'Clash Meta for Android', status: '活跃维护', kernel: 'Mihomo', href: '/articles/clash-meta-tutorial/', note: '规则分流能力强，支持绝大多数机场 Clash 订阅链接。' },
+      { name: 'sing-box for Android', status: '活跃维护', kernel: 'sing-box', href: '/articles/sing-box-client-tutorial/', note: '现代化内核，支持完整新协议与规则集。' },
+    ],
+  },
+  {
+    id: 'ios',
+    os: 'iOS / iPadOS',
+    guideHref: '/articles/ios-airport-clients-guide/',
+    summary: '苹果移动端应用需使用非中国大陆区 Apple ID 在 App Store 下载安装。',
+    clients: [
+      { name: 'Shadowrocket（小火箭）', status: '活跃维护（付费）', kernel: '自研多协议内核', href: '/articles/shadowrocket-tutorial/', note: 'iOS 普及度最高的工具，支持扫码导入与几乎所有主流协议。' },
+      { name: 'Quantumult X（圈X）', status: '活跃维护（付费）', kernel: '自研内核', href: '/articles/quantumult-x-tutorial/', note: '以高度可定制分流策略与重写脚本著称，适合进阶用户。' },
+      { name: 'Stash', status: '活跃维护（付费）', kernel: 'Clash 规则兼容', href: '/articles/stash-tutorial/', note: '原生兼容 Clash YAML 配置文件，跨平台迁移成本低。' },
+    ],
+  },
+  {
+    id: 'linux',
+    os: 'Linux',
+    guideHref: '/articles/linux-airport-clients-guide/',
+    summary: '覆盖 Ubuntu、Debian、Arch、Fedora 桌面环境及无 GUI 服务器，强调低占用与 systemd 守护。',
+    clients: [
+      { name: 'sing-box', status: '活跃维护', kernel: 'sing-box', href: '/articles/sing-box-client-tutorial/', note: 'Linux 端首选现代通用内核，支持 TUN、TProxy 与 systemd 托管。' },
+      { name: 'Clash Verge Rev (Linux)', status: '活跃维护', kernel: 'Mihomo', href: '/articles/clash-verge-tutorial/', note: '提供 AppImage / deb / rpm 安装包，适合桌面 Linux 用户。' },
+      { name: 'Mihomo CLI', status: '活跃维护', kernel: 'Mihomo', href: '/articles/clash-meta-tutorial/', note: '无界面命令行守护进程，配合 Web 面板管理节点。' },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="全平台机场客户端中心：Windows、Mac、Android、iOS与Linux｜节点精选"
+  description="节点精选客户端中心，核实并整理 Windows、macOS、Android、iOS 与 Linux 平台主流代理客户端的维护状态、支持内核与完整配置教程。"
+  canonicalPath="/clients/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="band band--sea">
+    <div class="container">
+      <ol class="breadcrumbs">
+        <li><a href="/">首页</a></li>
+        <li><span>客户端中心</span></li>
+      </ol>
+      <h1 class="page-h1" data-pagefind-meta="title">全平台机场客户端中心</h1>
+      <p class="page-lead">
+        按操作系统快速定位当前处于活跃维护期的代理客户端。对于已经停止更新的历史软件（如原版 Clash 与 Clash for Windows），我们明确标注历史状态并提供替代迁移建议。
+      </p>
+      <div class="platform-jump">
+        {platforms.map((p) => (
+          <a href={`#${p.id}`} class="btn btn--outline-cocoa btn--sm">{p.os}</a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {platforms.map((p, idx) => (
+    <section class={`band ${idx % 2 === 0 ? 'band--cream' : 'band--mist'}`} id={p.id}>
+      <div class="container">
+        <div class="os-head">
+          <div>
+            <h2>{p.os} 客户端清单</h2>
+            <p>{p.summary}</p>
+          </div>
+          <a href={p.guideHref} class="os-more">阅读 {p.os} 选型指南 →</a>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>客户端名称</th>
+                <th>维护状态</th>
+                <th>底层内核</th>
+                <th>核心特点</th>
+                <th>教程入口</th>
+              </tr>
+            </thead>
+            <tbody>
+              {p.clients.map((c) => (
+                <tr>
+                  <td><strong>{c.name}</strong></td>
+                  <td>
+                    <span class={`pill ${c.status.includes('停止') ? 'pill--pending' : 'pill--verified'}`}>
+                      {c.status}
+                    </span>
+                  </td>
+                  <td class="mono">{c.kernel}</td>
+                  <td>{c.note}</td>
+                  <td><a href={c.href}>查看教程 →</a></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  ))}
+</BaseLayout>
+
+<style>
+  .page-h1 { font-size: var(--text-3xl); margin-bottom: 0.75rem; }
+  .page-lead { color: var(--cocoa-brown); max-width: 66ch; margin-bottom: 1.5rem; }
+  .platform-jump { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+  .os-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .os-head h2 { font-size: var(--text-2xl); margin-bottom: 0.35rem; }
+  .os-head p { margin: 0; color: var(--ink-muted); max-width: 58ch; }
+  .os-more { font-size: 0.88rem; font-weight: 600; border-bottom: 1.5px solid var(--cocoa-dark); padding-bottom: 2px; }
+</style>

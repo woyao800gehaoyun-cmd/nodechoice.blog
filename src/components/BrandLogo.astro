@@ -1,0 +1,101 @@
+---
+interface Props {
+  variant?: 'on-light' | 'on-cocoa';
+  compact?: boolean;
+}
+
+const { variant = 'on-light', compact = false } = Astro.props;
+---
+
+<span class={`brand-logo brand-logo--${variant} ${compact ? 'brand-logo--compact' : ''}`}>
+  <svg
+    class="brand-logo__mark"
+    width="34"
+    height="34"
+    viewBox="0 0 64 64"
+    fill="none"
+    aria-hidden="true"
+  >
+    <rect width="64" height="64" rx="16" fill={variant === 'on-cocoa' ? '#A9D3D5' : '#302522'} />
+    <path
+      d="M0 44C16 36 30 50 48 40C55 36 60 32 64 29V64H0V44Z"
+      fill={variant === 'on-cocoa' ? '#83BFC4' : '#493B35'}
+      fill-opacity="0.7"
+    />
+    <path
+      d="M16 42C24 28 34 22 48 20"
+      stroke={variant === 'on-cocoa' ? '#302522' : '#A9D3D5'}
+      stroke-width="2.8"
+      stroke-linecap="round"
+    />
+    <circle
+      cx="16"
+      cy="42"
+      r="3.8"
+      fill="#F6F1EA"
+      stroke={variant === 'on-cocoa' ? '#302522' : '#A9D3D5'}
+      stroke-width="2"
+    />
+    <rect
+      x="43.5"
+      y="15.5"
+      width="9"
+      height="9"
+      rx="2"
+      transform="rotate(45 48 20)"
+      fill={variant === 'on-cocoa' ? '#302522' : '#A9D3D5'}
+      stroke="#F6F1EA"
+      stroke-width="1.6"
+    />
+  </svg>
+  <span class="brand-logo__text">
+    <span class="brand-logo__name">节点精选</span>
+    {!compact && <span class="brand-logo__sub">NODECHOICE</span>}
+  </span>
+</span>
+
+<style>
+  .brand-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    line-height: 1;
+  }
+
+  .brand-logo__mark {
+    flex-shrink: 0;
+    border-radius: 10px;
+  }
+
+  .brand-logo__text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.18rem;
+  }
+
+  .brand-logo__name {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--cocoa-dark);
+  }
+
+  .brand-logo--on-cocoa .brand-logo__name {
+    color: var(--cream-white);
+  }
+
+  .brand-logo__sub {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.22em;
+    color: var(--ink-muted);
+  }
+
+  .brand-logo--on-cocoa .brand-logo__sub {
+    color: var(--sea-salt);
+  }
+
+  .brand-logo--compact .brand-logo__name {
+    font-size: 1rem;
+  }
+</style>

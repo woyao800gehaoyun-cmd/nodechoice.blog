@@ -1,0 +1,98 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+
+const allArticles = (await getCollection('articles')).sort((a, b) =>
+  b.data.updatedAt.localeCompare(a.data.updatedAt) || a.id.localeCompare(b.id)
+);
+
+const grouped = allArticles.reduce<Record<string, typeof allArticles>>((acc, art) => {
+  const cat = art.data.category;
+  if (!acc[cat]) acc[cat] = [];
+  acc[cat].push(art);
+  return acc;
+}, {});
+
+const categories = Object.keys(grouped);
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '使用教程与全站文库', url: '/guides/' },
+];
+---
+
+<BaseLayout
+  title="使用教程与全站文章目录｜节点精选"
+  description="节点精选全站内容目录，收录机场推荐指南、品牌深度观察、中转与BGP线路解析、原生IP、代理协议百科、全平台客户端教程与故障排查。"
+  canonicalPath="/guides/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="band band--mist">
+    <div class="container">
+      <ol class="breadcrumbs">
+        <li><a href="/">首页</a></li>
+        <li><span>使用教程与全站文库</span></li>
+      </ol>
+      <h1 class="page-h1" data-pagefind-meta="title">使用教程与全站文库</h1>
+      <p class="page-lead">
+        共收录 {allArticles.length} 篇独立专题与实操教程，按栏目归档，可配合顶部 Pagefind 搜索快速定位。
+      </p>
+    </div>
+  </section>
+
+  <section class="band band--cream">
+    <div class="container">
+      {categories.map((cat) => (
+        <div class="cat-block">
+          <div class="cat-head">
+            <h2>{cat}</h2>
+            <span>共 {grouped[cat].length} 篇</span>
+          </div>
+          <div class="guide-grid">
+            {grouped[cat].map((art) => (
+              <a href={`/articles/${art.id}/`} class="guide-card">
+                <div class="guide-card__top">
+                  <span class="pill">{art.data.cluster}</span>
+                  <time class="mono" datetime={art.data.updatedAt}>{art.data.updatedAt}</time>
+                </div>
+                <h3>{art.data.title}</h3>
+                <p>{art.data.description}</p>
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-h1 { font-size: var(--text-3xl); margin-bottom: 0.75rem; }
+  .page-lead { color: var(--ink-body); max-width: 64ch; margin: 0; }
+  .cat-block { margin-bottom: 3.25rem; }
+  .cat-block:last-child { margin-bottom: 0; }
+  .cat-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-bottom: 0.75rem;
+    margin-bottom: 1.25rem;
+    border-bottom: 1px solid var(--cocoa-line);
+  }
+  .cat-head h2 { margin: 0; font-size: var(--text-xl); }
+  .cat-head span { font-size: 0.84rem; color: var(--ink-muted); }
+  .guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.1rem; }
+  .guide-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    padding: 1.25rem;
+    border-radius: var(--radius-md);
+    background-color: var(--cream-pure);
+    border: 1px solid var(--cocoa-line);
+  }
+  .guide-card:hover { border-color: var(--cocoa-dark); background-color: rgba(169, 211, 213, 0.2); }
+  .guide-card__top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; font-size: 0.75rem; color: var(--ink-muted); }
+  .guide-card h3 { font-size: 1.02rem; margin: 0; color: var(--cocoa-dark); }
+  .guide-card p { font-size: 0.84rem; color: var(--ink-muted); margin: 0; }
+</style>

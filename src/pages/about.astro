@@ -1,0 +1,46 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '关于我们', url: '/about/' },
+];
+---
+
+<BaseLayout
+  title="关于我们｜节点精选"
+  description="了解节点精选（nodechoice.blog）的定位、编辑原则、品牌核验标准与商业透明披露机制。"
+  canonicalPath="/about/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="band band--sea">
+    <div class="container">
+      <ol class="breadcrumbs"><li><a href="/">首页</a></li><li><span>关于我们</span></li></ol>
+      <h1 class="page-h1" data-pagefind-meta="title">关于节点精选</h1>
+      <p class="page-lead">找到适合你的网络节点——做一份克制、透明、可持续核验的中文网络节点图鉴。</p>
+    </div>
+  </section>
+
+  <section class="band band--cream">
+    <div class="container prose" style="max-width: 820px;">
+      <h2>一、为什么建立 nodechoice.blog</h2>
+      <p>中文网络中关于「机场推荐」「梯子推荐」的信息长期存在严重的同质化与不透明问题：大量站点把商业推广顺序包装成「权威测速第一」，使用虚构延迟与夸大承诺误导新手。节点精选（nodechoice.blog）希望回归基础事实，通过结构化的品牌档案、线路技术图鉴、代理协议科普与全平台客户端教程，让读者先看懂产品差异，再按需做出选择。</p>
+
+      <h2>二、核心编辑与真实性原则</h2>
+      <ul>
+        <li><strong>拒绝虚构参数：</strong>不编造节点数量、带宽、测速成绩、延迟、可用率、原生/住宅 IP 归属、退款政策或用户评价。</li>
+        <li><strong>透明标注状态：</strong>凡尚未完成官方页面核实或缺少一手资料的字段，一律明确标注「待核验」。</li>
+        <li><strong>区分商业展示与客观测试：</strong>明确披露站内品牌展示序位的商业属性，绝不将其伪装成客观性能排行榜。</li>
+        <li><strong>核实软件维护状态：</strong>对已经停止维护的客户端（如原版 Clash、Clash for Windows、SSR），清晰标注历史状态并给出活跃替代方案。</li>
+      </ul>
+
+      <h2>三、品牌数据库动态扩展机制</h2>
+      <p>节点精选的品牌资料库采用独立数据文件驱动，不设固定品牌数量上限。随着后续核验工作的推进，任何新增品牌或已有品牌的参数更新，都将同步记录在<a href="/changelog/">更新记录</a>中。</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-h1 { font-size: var(--text-3xl); margin-bottom: 0.75rem; }
+  .page-lead { color: var(--cocoa-brown); max-width: 64ch; margin: 0; }
+</style>

@@ -1,0 +1,47 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '内容纠错', url: '/corrections/' },
+];
+---
+
+<BaseLayout
+  title="内容纠错与资料补充｜节点精选"
+  description="向节点精选反馈机场品牌参数变动、客户端版本更新或技术文章勘误的标准化核验流程。"
+  canonicalPath="/corrections/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="band band--sea">
+    <div class="container">
+      <ol class="breadcrumbs"><li><a href="/">首页</a></li><li><span>内容纠错</span></li></ol>
+      <h1 class="page-h1" data-pagefind-meta="title">内容纠错与资料补充</h1>
+      <p class="page-lead">保持资料真实准确需要持续核验，欢迎指出任何过期参数、错误链接或技术表述偏差。</p>
+    </div>
+  </section>
+
+  <section class="band band--cream">
+    <div class="container prose" style="max-width: 820px;">
+      <h2>一、可反馈的范围</h2>
+      <ul>
+        <li>机场品牌套餐价格、流量额度、计费周期或协议支持发生变更；</li>
+        <li>品牌档案中标注「待核验」的字段已出现可查证的公开官方资料；</li>
+        <li>客户端软件维护状态变动（如停止维护、内核切换或新版重要特性）；</li>
+        <li>线路与协议技术文章中的概念误差、命令格式问题或失效参考链接。</li>
+      </ul>
+
+      <h2>二、核验与修正流程</h2>
+      <ol>
+        <li><strong>提供可验证依据：</strong>纠错请求需附带页面 URL、具体字段及可公开查证的官方公告或文档来源。</li>
+        <li><strong>编辑部交叉核实：</strong>我们不会仅凭单方口头陈述修改数据，所有更新均需记录核验日期与资料来源。</li>
+        <li><strong>同步变更日志：</strong>确认修改后，将更新对应品牌 JSON 数据文件或 Markdown 文章，并在<a href="/changelog/">更新记录</a>页公开留痕。</li>
+      </ol>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-h1 { font-size: var(--text-3xl); margin-bottom: 0.75rem; }
+  .page-lead { color: var(--cocoa-brown); margin: 0; }
+</style>

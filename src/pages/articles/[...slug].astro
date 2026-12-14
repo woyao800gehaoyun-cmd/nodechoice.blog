@@ -1,0 +1,96 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import { estimateReadMinutes } from '@utils/airports';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('articles');
+  return articles.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+interface Props {
+  entry: CollectionEntry<'articles'>;
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+
+const allArticles = (await getCollection('articles')).sort((a, b) =>
+  a.id.localeCompare(b.id)
+);
+
+const currentIdx = allArticles.findIndex((a) => a.id === entry.id);
+const prevEntry = currentIdx > 0 ? allArticles[currentIdx - 1] : null;
+const nextEntry = currentIdx >= 0 && currentIdx < allArticles.length - 1 ? allArticles[currentIdx + 1] : null;
+
+// 相关文章：优先使用 relatedSlugs，再补充同 cluster 文章
+const relatedBySlug = entry.data.relatedSlugs
+  .map((slug) => allArticles.find((a) => a.id === slug))
+  .filter((a): a is CollectionEntry<'articles'> => Boolean(a));
+
+const sameCluster = allArticles.filter(
+  (a) =>
+    a.id !== entry.id &&
+    a.data.cluster === entry.data.cluster &&
+    !relatedBySlug.some((r) => r.id === a.id)
+);
+
+const relatedArticles = [...relatedBySlug, ...sameCluster].slice(0, 6).map((a) => ({
+  title: a.data.title,
+  href: `/articles/${a.id}/`,
+  category: a.data.category,
+  updatedAt: a.data.updatedAt,
+}));
+
+const clusterHubMap: Record<string, { name: string; url: string }> = {
+  核心推荐: { name: '机场推荐', url: '/ranking/' },
+  品牌数据库: { name: '品牌数据库', url: '/brands/' },
+  线路图鉴: { name: '线路图鉴', url: '/lines/' },
+  IP类型: { name: '线路图鉴', url: '/lines/#ip-types' },
+  协议百科: { name: '协议百科', url: '/protocols/' },
+  客户端中心: { name: '客户端中心', url: '/clients/' },
+  Windows专题: { name: 'Windows 客户端', url: '/clients/#windows' },
+  Mac专题: { name: 'macOS 客户端', url: '/clients/#macos' },
+  Android专题: { name: 'Android 客户端', url: '/clients/#android' },
+  iOS专题: { name: 'iOS 客户端', url: '/clients/#ios' },
+  Linux专题: { name: 'Linux 客户端', url: '/clients/#linux' },
+  使用教程: { name: '使用教程', url: '/guides/' },
+  故障排查: { name: '故障排查', url: '/faq/' },
+};
+
+const hub = clusterHubMap[entry.data.cluster] || { name: '使用教程', url: '/guides/' };
+const canonicalPath = `/articles/${entry.id}/`;
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: hub.name, url: hub.url },
+  { name: entry.data.title, url: canonicalPath },
+];
+
+const readMinutes = estimateReadMinutes(entry.body || '');
+---
+
+<ArticleLayout
+  title={entry.data.title}
+  seoTitle={entry.data.seoTitle}
+  description={entry.data.description}
+  category={entry.data.category}
+  cluster={entry.data.cluster}
+  publishedAt={entry.data.publishedAt}
+  updatedAt={entry.data.updatedAt}
+  readMinutes={readMinutes}
+  tags={entry.data.tags}
+  headings={headings}
+  breadcrumbs={breadcrumbs}
+  relatedArticles={relatedArticles}
+  prevArticle={prevEntry ? { title: prevEntry.data.title, href: `/articles/${prevEntry.id}/` } : null}
+  nextArticle={nextEntry ? { title: nextEntry.data.title, href: `/articles/${nextEntry.id}/` } : null}
+  faqs={entry.data.faqs}
+  howToSteps={entry.data.howToSteps}
+  canonicalPath={canonicalPath}
+>
+  <Content />
+</ArticleLayout>

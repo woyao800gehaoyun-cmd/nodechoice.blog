@@ -1,0 +1,44 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '服务条款', url: '/terms/' },
+];
+---
+
+<BaseLayout
+  title="服务条款｜节点精选"
+  description="节点精选（nodechoice.blog）网站使用条款、内容版权说明与合法合规使用约束。"
+  canonicalPath="/terms/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="band band--mist">
+    <div class="container">
+      <ol class="breadcrumbs"><li><a href="/">首页</a></li><li><span>服务条款</span></li></ol>
+      <h1 class="page-h1" data-pagefind-meta="title">服务条款</h1>
+      <p class="page-lead">最后更新日期：2026-12-14</p>
+    </div>
+  </section>
+
+  <section class="band band--cream">
+    <div class="container prose" style="max-width: 820px;">
+      <h2>一、条款接受</h2>
+      <p>访问或使用节点精选（https://nodechoice.blog/）提供的技术文章、品牌资料档案与对比工具，即表示你理解并同意遵守本服务条款。</p>
+
+      <h2>二、内容性质</h2>
+      <p>本站仅作为网络技术知识科普、代理客户端配置文档及公开品牌资料整理平台，本身不运营任何代理节点或跨境传输服务，不销售任何网络套餐。</p>
+
+      <h2>三、知识产权与合理引用</h2>
+      <p>本站原创文章、视觉图形、页面结构与数据整理成果受著作权法保护。非商业研究引用请注明出处「节点精选（nodechoice.blog）」及原文链接；未经许可禁止批量抓取、镜像复制或用于误导性商业推广。Clash、V2RayN、Shadowrocket、sing-box 等软件名称及商标归各自权利人所有。</p>
+
+      <h2>四、合规使用提示</h2>
+      <p>读者在学习网络协议知识、配置开源客户端或选择第三方网络服务时，应严格遵守所在国家与地区的法律法规，自行承担相应责任。</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-h1 { font-size: var(--text-3xl); margin-bottom: 0.75rem; }
+  .page-lead { color: var(--ink-muted); margin: 0; }
+</style>
