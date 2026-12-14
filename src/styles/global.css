@@ -182,13 +182,15 @@ pre,
   box-shadow: 0 10px 24px rgba(48, 37, 34, 0.2);
 }
 
-.btn--sea {
+.btn--sea,
+.band--cocoa a.btn--sea {
   background-color: var(--sea-salt);
   color: var(--cocoa-dark);
   border-color: var(--sea-salt);
 }
 
-.btn--sea:hover {
+.btn--sea:hover,
+.band--cocoa a.btn--sea:hover {
   background-color: var(--sea-salt-soft);
   color: var(--cocoa-dark);
 }
@@ -204,13 +206,15 @@ pre,
   color: var(--cream-white);
 }
 
-.btn--outline-sea {
+.btn--outline-sea,
+.band--cocoa a.btn--outline-sea {
   background-color: transparent;
   color: var(--sea-salt);
   border-color: rgba(169, 211, 213, 0.65);
 }
 
-.btn--outline-sea:hover {
+.btn--outline-sea:hover,
+.band--cocoa a.btn--outline-sea:hover {
   background-color: var(--sea-salt);
   color: var(--cocoa-dark);
 }
