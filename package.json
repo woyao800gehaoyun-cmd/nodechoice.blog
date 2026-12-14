@@ -8,9 +8,10 @@
     "dev": "astro dev",
     "start": "astro dev",
     "check": "astro check",
-    "build": "astro build && npx pagefind --site dist --output-subdir pagefind",
+    "build": "astro build && npx pagefind --site dist --output-subdir pagefind && node scripts/seo/generate-indexnow-keyfile.mjs",
     "preview": "astro preview",
     "audit": "node scripts/audit/site-audit.mjs",
+    "indexnow:init": "node scripts/seo/init-indexnow-key.mjs",
     "indexnow": "node scripts/seo/submit-indexnow.mjs",
     "push": "powershell -ExecutionPolicy Bypass -File scripts/deploy/auto-push.ps1"
   },

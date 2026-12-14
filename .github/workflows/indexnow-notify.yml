@@ -1,0 +1,51 @@
+name: IndexNow Notify (Bing)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'src/content/articles/**'
+      - 'src/data/airports/**'
+      - 'src/pages/**'
+
+jobs:
+  notify-indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check if INDEXNOW_KEY secret is configured
+        id: check_key
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: |
+          if [ -n "$INDEXNOW_KEY" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "未配置 GitHub Secret INDEXNOW_KEY，跳过自动 IndexNow 通知。"
+          fi
+
+      - name: Setup Node.js
+        if: steps.check_key.outputs.enabled == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies and build sitemap
+        if: steps.check_key.outputs.enabled == 'true'
+        run: npm ci && npm run build
+
+      - name: Wait for Cloudflare Pages propagation
+        if: steps.check_key.outputs.enabled == 'true'
+        run: sleep 45
+
+      - name: Submit canonical URLs to Bing / IndexNow
+        if: steps.check_key.outputs.enabled == 'true'
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+          INDEXNOW_HOST: nodechoice.blog
+        run: npm run indexnow
